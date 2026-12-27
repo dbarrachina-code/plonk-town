@@ -7,7 +7,7 @@ Build a town in 3D, in simple English or Spanish. Free, without ads, and nothing
 ## How to play
 
 1. Open the link. On a phone, hold it sideways.
-2. Choose English or Spanish at the bottom.
+2. The game opens in Spanish if your browser is in Spanish, and in English if not. To change it, press **English** or **Español** at the bottom. It remembers your choice.
 3. Press **Next mission** to win new things, or pick a town and build.
 
 Play with a finger or the mouse. A hand shows what to press the first time, and the "?" button shows it again.
