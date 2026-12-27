@@ -2,6 +2,7 @@
 
 The newest version comes first. This file is made from the game, so don't edit it by hand.
 
+- **11.1** (2026-12-27): The Install button is there too when the game is opened from inside another installed game.
 - **11.0** (2026-12-27): Missions unlock the game. It starts with four blocks, and each mission gives new things for the towns. Missions open one after another, and there is a new group with castles and dragons. In an old town, things that are still locked break when it is opened. The game warns first and keeps a copy under Grown-ups.
 - **10.1** (2026-12-27): Plonk Town has its own page now, which can be installed with its own icon. English or Spanish is chosen on the first screen.
 - **10.0** (2026-12-26): A ski station with cabins and a ski path, a farm, vegetable gardens, a bouncy castle, hot-air balloons that travel, a hospital with an ambulance, a bank with a silly robber for the police to catch, and a strike. Many new lights for the night, 10 new missions and 4 new prizes.

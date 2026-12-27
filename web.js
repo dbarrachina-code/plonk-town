@@ -38,6 +38,7 @@
     #web-steps ol { text-align: left; }
     #web-steps li + li { margin-top: 8px; }
     #web-steps .web-small { font-size: 20px; }
+    #web-steps .web-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
     @media (max-width: 480px) and (max-height: 680px) { #web-steps { gap: 11px; font-size: 20px; } #web-steps b { font-size: 27px; } #web-steps .web-small { font-size: 18px; } }
     .web-sign { width: 1.35em; height: 1.35em; vertical-align: -.3em; padding: 2px; border-radius: 7px; background: #fff; }
     #web-turn svg { width: 46vw; max-height: 44vh; animation: web-turn 2.6s ease-in-out infinite; }
@@ -68,15 +69,24 @@
 
   let install = null, badColors = false;
   let asApp = navigator.standalone === true || ["fullscreen", "standalone"].some((m) => matchMedia(`(display-mode: ${m})`).matches);
-  const offer = () => { for (const b of document.querySelectorAll(".web-install")) b.hidden = asApp || badColors || !(install || (touch && !/; wv\)/.test(web))); };
+  let guest = false;
+  try {
+    if (document.referrer.startsWith(location.origin + "/") && !document.referrer.startsWith(home)) sessionStorage.setItem("plonk-town-guest", "yes");
+    guest = asApp && sessionStorage.getItem("plonk-town-guest") === "yes";
+  } catch (e) {  }
+  const offer = () => { for (const b of document.querySelectorAll(".web-install")) b.hidden = (asApp && !guest) || badColors || !(install || (touch && !/; wv\)/.test(web))); };
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); install = e; asApp = false; offer(); });
-  addEventListener("appinstalled", () => { install = null; asApp = true; offer(); });
+  addEventListener("appinstalled", () => { install = null; asApp = true; guest = false; offer(); });
 
   const sign = (name, inside) => `<svg class="web-sign" viewBox="0 0 24 24" role="img" aria-label="${name}" fill="none" stroke="#1766c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inside}</svg>`;
   const share = sign("Share", '<path d="M8 9H5v12h14V9h-3M12 15V3M8 6.5 12 2.5l4 4"/>');
   const dots = sign("Menu", '<circle cx="12" cy="12" r="10"/><path d="M7.5 12h.01M12 12h.01M16.5 12h.01" stroke-width="3"/>');
   const plus = sign("Add", '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>');
-  const list = iphone ? [
+  const list = guest ? [
+    iphone ? both("Tap “Copy the link”. Open it in Safari.", "Toca «Copiar el enlace». Ábrelo en Safari.") 
+      : android ? both("Tap “Open in Chrome”.", "Toca «Abrir en Chrome».") : both("Tap “Copy the link”. Open it in the browser.", "Toca «Copiar el enlace». Ábrelo en el navegador."),
+    both("Tap “Install” there.", "Toca allí «Instalar»."),
+  ] : iphone ? [
     both(`Tap ${share} in the browser. You can't see it? Tap ${dots} first.`, `Toca ${share} en el navegador. ¿No lo ves? Toca antes ${dots}.`),
     both(`Go down the list. Tap ${plus} “Add to Home Screen”.`, `Baja por la lista. Toca ${plus} «Añadir a pantalla de inicio».`),
     both("Tap “Add”.", "Toca «Añadir»."),
@@ -85,12 +95,15 @@
     both("Choose “Add to Home screen” or “Install”.", "Elige «Añadir a pantalla de inicio» o «Instalar»."),
   ];
   list.push(both("Open the game from the icon.", "Abre el juego desde el icono."));
-  const steps = add("web-steps", `<b>${both("Install Plonk Town", "Instala Plonk Town")}</b><p>${iphone
-    ? both("This phone has no install button for web pages. You do it by hand:", "Este móvil no tiene botón para instalar páginas web. Se hace a mano:")
+  const steps = add("web-steps", `<b>${both("Install Plonk Town", "Instala Plonk Town")}</b><p>${guest
+    ? both("The game is open inside another app now. It can only be installed from the browser:", "Ahora el juego está abierto dentro de otra aplicación. Solo se puede instalar desde el navegador:")
+    : iphone ? both("This phone has no install button for web pages. You do it by hand:", "Este móvil no tiene botón para instalar páginas web. Se hace a mano:")
     : both("You get an icon on your phone. The game opens in the whole screen, also without internet.", "Tendrás un icono en el móvil. El juego se abre en toda la pantalla, también sin internet.")}</p>
     <ol>${list.map((step) => `<li>${step}</li>`).join("")}</ol>
-    ${iphone ? `<p class="web-small">${both("Not in the list? Copy the link and open it in Safari.", "¿No está en la lista? Copia el enlace y ábrelo en Safari.")}</p>
-    <p><button class="web-button plain web-copy">${both("Copy the link", "Copiar el enlace")}</button> <button class="web-button web-close">OK</button></p>` : '<button class="web-button web-close">OK</button>'}`, "dialog");
+    ${guest ? `<p class="web-small">${both("Your towns aren't there? Save a backup here, under Grown-ups, and load it there.", "¿No están allí tus ciudades? Guarda aquí una copia, en «Para mayores», y cárgala allí.")}</p>
+    <p class="web-row">${android ? `<a class="web-button web-chrome">${both("Open in Chrome", "Abrir en Chrome")}</a> ` : ""}<button class="web-button plain web-copy">${both("Copy the link", "Copiar el enlace")}</button> <button class="web-button plain web-close">OK</button></p>`
+    : iphone ? `<p class="web-small">${both("Not in the list? Copy the link and open it in Safari.", "¿No está en la lista? Copia el enlace y ábrelo en Safari.")}</p>
+    <p class="web-row"><button class="web-button plain web-copy">${both("Copy the link", "Copiar el enlace")}</button> <button class="web-button web-close">OK</button></p>` : '<button class="web-button web-close">OK</button>'}`, "dialog");
   const copy = steps.querySelector(".web-copy");
   if (copy) copy.onclick = async () => {
     try { await navigator.clipboard.writeText(home); copy.innerHTML = both("Copied!", "¡Copiado!"); }
@@ -127,7 +140,7 @@
     };
     if (android) {
       const chrome = `intent://${location.host}${location.pathname}#Intent;scheme=${location.protocol.slice(0, -1)};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.origin + location.pathname)};end`;
-      for (const a of document.querySelectorAll(".web-chrome")) { a.href = chrome; a.hidden = asApp; }
+      for (const a of document.querySelectorAll(".web-chrome")) { a.href = chrome; a.hidden = asApp && !guest; }
       badColors = await repainted();
       colors.hidden = !badColors;
     }
