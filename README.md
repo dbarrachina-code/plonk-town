@@ -8,13 +8,15 @@ Build a town in 3D, in simple English or Spanish. Free, without ads, and nothing
 
 1. Open the link. On a phone, hold it sideways.
 2. Choose English or Spanish at the bottom.
-3. Pick a town, or play the missions.
+3. Press **Next mission** to win new things, or pick a town and build.
 
 Play with a finger or the mouse. A hand shows what to press the first time, and the "?" button shows it again.
 
-- Put blocks, roads, trains, houses, rides, rivers and mountains where you want. Badly built things fall down, and Undo brings them back.
+- At the start you have a few blocks. Each mission you win gives you new things for your towns: roads, trains, houses, rides, rivers, mountains, castles and more.
+- Three groups of missions are open at the start. Win three stars in a group to open a new one.
+- Put your things where you want. Badly built things fall down, and Undo brings them back.
 - Little people, the Bips, move in, use the rides and ask for things with a picture.
-- The missions give special things for your towns.
+- Tap something with a lock to see how to win it.
 - The orange arrow in the top left corner goes back one screen.
 - Small buttons turn the music, the subtitles, the voice and all the sound on and off.
 - You can't lose, and there is no hurry.
@@ -28,6 +30,8 @@ Press **Install** on the first screen, best in Chrome. On an iPhone or iPad it s
 The towns stay in the browser of each device. Nothing is sent anywhere. To move them to another device: Grown-ups, **Save backup** here, then **Load backup** there.
 
 If you played Plonk Town in Patito Games, open it here in the same browser and your towns should be there. If they aren't, use a backup.
+
+If a town from before version 11.0 has things that you haven't won yet, the game warns you, and they break when you open the town. Win the missions first to keep them. Grown-ups has a button to bring back the town as it was.
 
 ## What's new
 

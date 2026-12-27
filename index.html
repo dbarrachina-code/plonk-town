@@ -74,13 +74,21 @@
   .mission { height: clamp(48px, calc((100dvh - 170px) / 5 - 8px), 100px); padding: 0; position: relative; background: #ece7da; box-shadow: 0 4px 0 rgba(40, 36, 80, .18); border-radius: 18px; }
   .mission img { height: 84%; width: 78px; margin-top: 4px; object-fit: contain; } .mission i { position: absolute; left: 11px; top: 7px; font: bold 23px sans-serif; } .mission b { position: absolute; right: 7px; top: 5px; font-size: 26px; }
   .mission.done { background: #ffe9a8; } .mission:disabled img { opacity: .3; } .mission:disabled { color: #a9a394; }
+  #start { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  #go-next { height: 116px; padding: 0 28px; gap: 20px; background: #2f9e5f; color: #fff; font-size: 34px; border-radius: 30px; animation: ready 1.4s ease-in-out infinite; } #go-next > img { width: 104px; height: 90px; object-fit: contain; }
+  #go-next span, #to-mission { display: flex; align-items: center; gap: 4px; } #go-next span { background: rgba(255, 255, 255, .9); border-radius: 20px; padding: 5px 14px; font-size: 38px; } #go-next span img { width: 74px; height: 66px; object-fit: contain; } #go-next u { color: #33304a; font-size: 26px; text-decoration: none; }
+  .tool { font: 52px/1 sans-serif !important; font-style: normal; } .world .pic { position: relative; } .world em { position: absolute; right: 8px; top: 6px; font: 34px/1 sans-serif; }
+  #won .gifts { display: flex; align-items: center; gap: 6px; } #won .gifts.many img { width: 76px; height: 70px; } #won .gifts u { font-size: 26px; text-decoration: none; } #won strong { line-height: 1.1; font-size: 30px; } #won small { white-space: nowrap; } #won #next, #won #use-prize { flex: none; }
+  #city #to-mission { flex: none; margin-left: 22px; flex-direction: row; padding: 0 16px; font-size: 34px; animation: help 1.6s ease-in-out infinite; } #city .shut img { filter: brightness(0); opacity: .25; } #to-mission u { font-size: 20px; text-decoration: none; }
+  #prize .tool { width: 236px; height: 206px; display: grid; place-items: center; font-size: 120px !important; background: #e3f4fd; border-radius: 22px; } #missions p { margin: 0; text-align: center; font-size: 21px; font-weight: bold; }
+  #shut { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 10px; } #shut span { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 96px; height: 88px; background: #ece7da; border-radius: 16px; font-size: 19px; font-weight: bold; } #shut img { width: 76px; height: 58px; object-fit: contain; }
   .world .best { font-size: 58px; flex-direction: column; line-height: 1; background: linear-gradient(#ffcf5c, #ff9d5c); } .world .best small { font-size: 23px; font-weight: bold; }
 
   #wish { left: 0; top: 0; width: 84px; height: 78px; border-radius: 26px; animation: wish 2.6s ease-in-out infinite; will-change: transform; } #wish img { width: 70px; height: 62px; object-fit: contain; pointer-events: none; }
   #wish::after { content: ""; position: absolute; left: 33px; bottom: -13px; border: 9px solid transparent; border-top: 14px solid #fffdf7; border-bottom: 0; }
   @keyframes wish { 50% { background: #fff0c4; } }
   #news { left: 260px; right: 260px; top: 84px; display: flex; align-items: center; justify-content: center; gap: 14px; width: fit-content; margin: 0 auto; padding: 8px 20px 8px 10px; background: #fffdf7; border-radius: 26px; box-shadow: 0 5px 0 rgba(40, 36, 80, .22); font-size: 24px; animation: drop .5s ease-out; }
-  @keyframes drop { from { transform: translateY(-160px); } } #news i { font: 34px/1 sans-serif; } #news .gift { background: #ffe9a8; width: 84px; height: 76px; } #news .gift img { width: 76px; height: 66px; object-fit: contain; }
+  @keyframes drop { from { transform: translateY(-160px); } } #news i { font: 34px/1 sans-serif; }
   .sticker { position: relative; width: 84px; height: 76px; border-radius: 22px; background: #ece7da; box-shadow: none; } .sticker img { width: 62px; height: 54px; object-fit: contain; pointer-events: none; } .sticker img + img { margin-left: -26px; } .sticker img { filter: brightness(0); opacity: .2; }
   .sticker.got { background: radial-gradient(circle at 50% 40%, #fff6d2, #ffd978); box-shadow: 0 0 0 5px #fff, 0 3px 8px 5px rgba(40, 36, 80, .25); } .sticker.got img { filter: none; opacity: 1; }
   #weather-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 6px; } #panel #weather-list button { flex-direction: column; gap: 6px; height: 140px; margin: 0; padding: 6px; font-size: 21px; line-height: 1.05; } #weather-list i { font: 62px/1 sans-serif; } #panel #weather-list .on { box-shadow: 0 0 0 5px #f0761f; background: #ffe9d6; }
@@ -276,6 +284,7 @@ const tr = (en, es) => (spanish ? es : en);
 document.documentElement.lang = tr("en", "es");
 
 const CHANGES = [
+  ["11.0", "2026-12-27", tr("Missions unlock the game. It starts with four blocks, and each mission gives new things for the towns. Missions open one after another, and there is a new group with castles and dragons. In an old town, things that are still locked break when it is opened. The game warns first and keeps a copy under Grown-ups.", "Las misiones desbloquean el juego. Se empieza con cuatro bloques y cada misión da cosas nuevas para las ciudades. Las misiones se abren una tras otra y hay un grupo nuevo de castillos y dragones. En una ciudad antigua, lo que sigue bloqueado se rompe al abrirla. El juego avisa antes y guarda una copia en Para mayores.")],
   ["10.1", "2026-12-27", tr("Plonk Town has its own page now, which can be installed with its own icon. English or Spanish is chosen on the first screen.", "Plonk Town ya tiene su propia página, que se puede instalar con su propio icono. El idioma, inglés o español, se elige en la primera pantalla.")],
   ["10.0", "2026-12-26", tr("A ski station with cabins and a ski path, a farm, vegetable gardens, a bouncy castle, hot-air balloons that travel, a hospital with an ambulance, a bank with a silly robber for the police to catch, and a strike. Many new lights for the night, 10 new missions and 4 new prizes.", "Una estación de esquí con cabinas y una pista, una granja, huertos, un castillo hinchable, globos que viajan, un hospital con ambulancia, un banco con un ladrón muy torpe que la policía atrapa, y una huelga. Muchas luces nuevas para la noche, 10 misiones nuevas y 4 premios nuevos.")],
   ["9.0", "2026-12-26", tr("Beach, palm trees, port with boats, fishing spots and a water park. Rivers run softly down the mountains and into the lakes.", "Playa, palmeras, puerto con barcos, zonas de pesca y parque acuático. Los ríos bajan suavemente por las montañas hasta los lagos.")],
@@ -525,6 +534,8 @@ const MORE = {
   pirates: [{ name: "Pirate ship", w: 7, d: 14, h: 19, bare: () => true, first: 0, seats: 4, empty: (x, y, z) => y > 4 && (x < 2 || x > 4 || z < 3 || z > 10), solid: [[0, 0.3, 0, 6.8, 0.6, 13.8], [0, 1.6, 0, 4, 2, 10]] }, "Barco pirata"],
   hen: [{ name: "Giant hen", w: 7, d: 7, h: 13, bare: () => true, first: 8, empty: (x, y, z) => y > 1 && (x < 1 || x > 5 || z < 1), solid: [[0, 0.2, 0, 6.8, 0.4, 6.8], [0, 2.6, 0, 4, 4, 4.4]] }, "Gallina gigante"],
   moon: [{ name: "Moon swing", w: 8, d: 5, h: 17, bare: () => true, first: 2, seats: 3, empty: (x, y) => y > 0 && (x < 1 || x > 6), solid: [[0, 0.2, 0, 7.8, 0.4, 4.8], [0, 5.6, 0, 5, 5, 1.2]] }, "Columpio de la luna"],
+  treasure: [{ name: "Treasure", w: 4, d: 3, h: 6, bare: () => true, first: 4, solid: [[0, 0.8, 0, 3.4, 1.6, 2.4]] }, "Tesoro"],
+  wizard: [{ name: "Wizard tower", w: 7, d: 7, h: 26, bare: () => true, first: 6, empty: (x, y, z) => y > 1 && Math.hypot(x - 3, z - 3) > (y > 11 && y < 19 ? 3 : 2.3), solid: [[0, 0.2, 0, 6.6, 0.4, 6.6], [0, 3.6, 0, 3.8, 6.8, 3.8], [0, 7.8, 0, 5, 2, 5]] }, "Torre del mago"],
 };
 for (const [id, [shape, name]] of Object.entries(MORE)) { SHAPES[id] = shape; SPANISH_NAMES[id] = name || SPANISH_NAMES[id.replace(/\d+$/, "")]; if (shape.fork) shape.empty = onFork(id); }
 const TREES = ["tree", "pine", "palm"], WOODS = [["tree", 0, 0], ["pine", 4, 0], ["tree", 7, 1], ["pine", 2, 2], ["tree", 5, 3], ["pine", 0, 4], ["tree", 3, 5], ["pine", 7, 4], ["tree", 1, 7], ["pine", 4, 7], ["tree", 7, 7]];
@@ -808,8 +819,29 @@ function findFalling(blocks, near, added) {
   }
   return falling;
 }
-const PRIZES = { a: ["balloons", "beanstalk"], b: ["rainbowroad", "garage"], c: ["lighthouse", "whale"], d: ["cannon", "jelly"], e: ["statue", "robot"], f: ["gumball", "cake"], g: ["mushroom", "ufo"], h: ["penguins", "iceslide"], i: ["yeti", "pirates"], j: ["hen", "moon"] };
+const PRIZES = { a: ["balloons", "beanstalk"], b: ["rainbowroad", "garage"], c: ["lighthouse", "whale"], d: ["cannon", "jelly"], e: ["statue", "robot"], f: ["gumball", "cake"], g: ["mushroom", "ufo"], h: ["penguins", "iceslide"], i: ["yeti", "pirates"], j: ["hen", "moon"], k: ["treasure", "wizard"] };
 const PRIZE_LIST = Object.values(PRIZES).flat(), needFor = (s) => (PRIZE_LIST.indexOf(s) % 2 ? 5 : 3);
+
+const FREE = ["cube", "short", "long", "flat"], TOOLS = ["size", "draw", "hills", "lakes"];
+const WINS = {
+  a1: ["round", "column"], a2: ["ramp"], a3: ["arch"], a4: ["wall", "window"], a5: ["size", "fence", "slide"],
+  b1: ["road"], b2: ["draw", "curve", "path"], b3: ["bridge15"], b4: ["climb", "hill", "spiral6", "tunnel"], b5: ["cross", "circle", "duckcircle", "lights", "zebra", "tee", "minicircle", "circle15"],
+  c1: ["river", "lake"], c2: ["riverbend6"], c3: ["rail", "station", "railcurve6"], c4: ["railbridge15"], c5: ["railcross", "tram", "tramcurve6", "tramstop"],
+  d1: ["site", "works"], d2: ["football", "fountain"], d3: ["trampoline", "banana"], d4: ["icecream"], d5: ["dino"],
+  e1: ["tent", "campfire", "caravan", "camper"], e2: ["flats"], e3: ["disco", "spots"], e4: ["wheel", "coaster", "ship", "carousel", "pool"], e5: ["rocket", "airport", "helipad"],
+  f1: ["house", "tree", "flowers"], f2: ["sideroad", "sideroad2", "parking", "lamp"], f3: ["shop", "playground", "school"], f4: ["skyscraper", "mall"], f5: ["firestation", "townhall", "market", "busstop"],
+  g1: ["hills", "pine"], g2: ["lakes", "palm"], g3: ["fast", "fastcurve10", "fastclimb", "fork", "exit7"], g4: ["railtunnel", "railclimb"], g5: ["skilift", "cabin", "snowman"],
+  h1: ["volcano"], h2: ["lava", "lavapool"], h3: ["lavabend", "lavawall"], h4: ["lavafork", "lavagate"], h5: ["woods"],
+  i1: ["skistation"], i2: ["piste", "pistebend"], i3: ["waterfall"], i4: ["port", "jetty"], i5: ["beach", "waterpark"],
+  j1: ["farm", "garden", "windmill"], j2: ["hospital", "sign"], j3: ["police", "bank", "officer", "strike"], j4: ["balloonport"], j5: ["bouncy", "lighttree", "neon", "lanterns", "glowshroom", "lightarch", "searchlight"],
+  k1: ["horse", "stable"], k2: ["castlewall", "castlegate"], k3: ["keep"], k4: ["castle"], k5: ["dragon"],
+};
+const WON_BY = Object.fromEntries(Object.entries(WINS).flatMap(([id, list]) => list.map((s) => [s, id])));
+const OLD_ONES = { bridge: "bridge15", spiral: "spiral6", railcurve: "railcurve6", railbridge: "railbridge15", tramcurve: "tramcurve6", riverbend: "riverbend6", fastcurve: "fastcurve10", exit: "exit7", mountain: "hills", lavagate2: "lavagate", fasthalf: "fast" };
+const MADE_BY = { cross: ["road"], tee: ["road"], bridge15: ["road"], bridge: ["road"], climb: ["road"], hill: ["road"], step: ["road"], zebra: ["path"], railcross: ["road", "rail"], railbridge15: ["rail"], railbridge: ["rail"], railclimb: ["rail"], railhill: ["rail"], railstep: ["rail"], fastclimb: ["fast"], fasthill: ["fast"], faststep: ["fast"] };
+const unlocked = (s, done, kept = []) => FREE.includes(s) || kept.includes(s) || (SHAPES[s] && SHAPES[s].sized ? done.includes(WON_BY.size) : done.includes(WON_BY[OLD_ONES[s] || s]));
+const mayStay = (s, done, kept = []) => { const g = Object.keys(PRIZES).find((k) => PRIZES[k].includes(s)); return !!SHAPES[s].sized || (g ? done.filter((id) => id[0] === g).length >= needFor(s) : unlocked(s, done, kept) || (MADE_BY[s] || []).some((o) => unlocked(o, done, kept))); };
+const OLD_GIFTS = { village: ["market"], town: ["firestation", "townhall"], city: ["skyscraper"] };
 
 const BENDS = new Set(["river", "riverbend", "riverbend6", "lava", "lavabend", "piste", "pistebend"]);
 
@@ -820,12 +852,11 @@ const NEEDS = {
   school: ["school"], busstop: ["busstop", "tramstop"], market: ["market"], firestation: ["firestation"], townhall: ["townhall"], skyscraper: ["skyscraper"],
 };
 const STEPS = [
-  { id: "village", needs: { homes: 3 }, gifts: ["market"] },
-  { id: "town", needs: { homes: 6, shop: 1, green: 2, play: 1 }, gifts: ["firestation", "townhall"] },
-  { id: "city", needs: { homes: 12, school: 1, busstop: 1, market: 1 }, gifts: ["skyscraper"] },
-  { id: "bigcity", needs: { homes: 20, firestation: 1, townhall: 1, skyscraper: 1 }, gifts: [] },
+  { id: "village", needs: { homes: 3 } },
+  { id: "town", needs: { homes: 6, shop: 1, green: 2, play: 1 } },
+  { id: "city", needs: { homes: 12, school: 1, busstop: 1, market: 1 } },
+  { id: "bigcity", needs: { homes: 20, firestation: 1, townhall: 1, skyscraper: 1 } },
 ];
-const GIFTS = STEPS.flatMap((s) => s.gifts);
 function streetsOf(blocks) {
   const ends = new Map(), roads = blocks.filter((b) => ports(b).some((p) => !p.k)), street = new Map(), squares = new Map(), list = [];
   for (const b of roads) for (const p of ports(b)) if (!p.k) { const k = portKey(p); if (!ends.has(k)) ends.set(k, []); ends.get(k).push(b); }
@@ -1044,7 +1075,7 @@ function dugFor(b, blocks, land) {
 const KEY = "plonk-town-v1", TOWNS = 3;
 const LEARNED = 6;
 const emptyTown = () => ({ blocks: [], loose: [], before: null, pic: "", grown: 0, land: "", cities: [], past: [], next: [] });
-const fresh = () => ({ musicOff: false, quiet: false, oneTap: false, step: 0, wide: WIDE, deep: DEEP, towns: Array.from({ length: TOWNS }, emptyTown), missions: { done: [], now: null }, album: [], weather: "surprise", lessons: [] });
+const fresh = () => ({ musicOff: false, quiet: false, oneTap: false, step: 0, wide: WIDE, deep: DEEP, towns: Array.from({ length: TOWNS }, emptyTown), missions: { done: [], now: null }, album: [], kept: [], weather: "surprise", lessons: [] });
 const packBlock = (b) => [SHAPE_IDS.indexOf(b.s), b.x, b.y, b.z, b.r, b.c, b.m];
 const packLoose = (b) => [SHAPE_IDS.indexOf(b.s), b.c, b.m, ...b.p.map((n) => Math.round(n * 100) / 100), ...b.q.map((n) => Math.round(n * 1000) / 1000)];
 const MOST_STEPS = 60, MOST_HISTORY = 120000, stepCache = new WeakMap();
@@ -1112,6 +1143,8 @@ function clean(data) {
   const m = s.missions && typeof s.missions === "object" ? s.missions : {}, id = (n) => typeof n === "string" && /^[a-z]\d{1,2}$/.test(n);
   s.missions = { done: Array.isArray(m.done) ? [...new Set(m.done.filter(id))] : [], now: m.now && id(m.now.id) ? { id: m.now.id, blocks: openBlocks(m.now.blocks).map(packBlock), land: packLand(openLand(m.now.land)) } : null };
   s.album = Array.isArray(s.album) ? [...new Set(s.album.filter((k) => typeof k === "string" && /^[a-z]{2,16}$/.test(k)))] : [];
+  const gifts = Object.values(OLD_GIFTS).flat();
+  s.kept = data && Array.isArray(data.kept) ? gifts.filter((k) => data.kept.includes(k)) : Object.keys(OLD_GIFTS).filter((k) => s.album.includes(k)).flatMap((k) => OLD_GIFTS[k]);
   s.weather = ["sun", "cloud", "rain", "snow", "wind", "rainbow"].includes(s.weather) ? s.weather : "surprise";
   s.lessons = Array.isArray(s.lessons) ? [...new Set(s.lessons.filter((k) => typeof k === "string" && /^[a-z]{2,16}$/.test(k)))] : [];
   const list = Array.isArray(s.towns) ? s.towns : [];
@@ -1279,7 +1312,7 @@ const TUNE = [
 ];
 const BASS = [0, 7, 9, 0, 5, 0, 7, 0];
 const MOODS = [{ key: 0, beat: 0.3 }, { key: 5, beat: 0.34 }, { key: -3, beat: 0.27 }];
-const MISSION_MOODS = [{ key: 2, beat: 0.28 }, { key: -5, beat: 0.25 }, { key: 7, beat: 0.36 }, { key: -2, beat: 0.23 }, { key: 4, beat: 0.31 }, { key: 0, beat: 0.26 }, { key: -7, beat: 0.33 }, { key: 5, beat: 0.24 }, { key: 3, beat: 0.29 }, { key: -3, beat: 0.25 }];
+const MISSION_MOODS = [{ key: 2, beat: 0.28 }, { key: -5, beat: 0.25 }, { key: 7, beat: 0.36 }, { key: -2, beat: 0.23 }, { key: 4, beat: 0.31 }, { key: 0, beat: 0.26 }, { key: -7, beat: 0.33 }, { key: 5, beat: 0.24 }, { key: 3, beat: 0.29 }, { key: -3, beat: 0.25 }, { key: 1, beat: 0.3 }];
 let musicOut, tick = 0, nextTime = 0;
 function bell(step, t, volume, length) {
   const f = 261.63 * 2 ** (step / 12);
@@ -3775,6 +3808,27 @@ Object.assign(THINGS, {
     ],
     seat(t, i) { const a = Math.sin(t * 1.5) * 0.28, x = (i - 1) * 1.1, y = -3.15 + (i === 1 ? -0.05 : 0.25); return [x * Math.cos(a) - y * Math.sin(a), 7.9 + x * Math.sin(a) + y * Math.cos(a), 0, Math.sin(t * 0.5 + i) * 0.5]; },
   },
+  treasure: {
+    body: (m) => { m.box(0, 0.1, 0, 3.8, 0.2, 2.8, "#e8d3a0", 0.06).box(0, 0.75, 0, 2.9, 1.1, 1.9, WOOD, 0.08).box(0, 0.75, 1, 0.5, 0.6, 0.12, GOLD, 0.03); for (const e of [-1, 1]) m.box(e * 1.05, 0.76, 0, 0.26, 1.16, 2, GOLD, 0.04); for (let i = 0; i < 16; i++) m.add(new L.SphereGeometry(0.3, 8, 6).scale(1, 0.5, 1), i % 5 ? "#ffcf3a" : ["#ea4f5c", "#4fb0ff", "#57bf66"][i % 3], [-1.1 + (i % 6) * 0.44, 1.32 + rnd3(i) * 0.25, -0.55 + (i % 3) * 0.55]); return m; },
+    parts: [
+      { make: (m) => m.box(0, 0.3, 0.95, 2.9, 0.6, 1.9, "#ffffff", 0.2).box(-1.05, 0.3, 0.95, 0.26, 0.68, 2, GOLD, 0.05).box(1.05, 0.3, 0.95, 0.26, 0.68, 2, GOLD, 0.05), tint: true, move: (t, i, n, b) => at(0, 1.35, -0.95, AX, -0.75 - Math.abs(Math.sin(t * 0.7 + n)) * 0.25 - (b && rush.has(b.id) ? Math.abs(Math.sin(t * 2)) * 0.6 : 0)) },
+      { many: 5, make: (m) => m.box(0, 0, 0, 0.34, 0.07, 0.05, "#fffbe0", 0.01).box(0, 0, 0, 0.07, 0.34, 0.05, "#fffbe0", 0.01), look: "lit", move: (t, i, n) => { const u = (t * 0.5 + i * 0.2 + n) % 1, k = Math.sin(u * Math.PI) * 1.2; at(-1.1 + i * 0.55, 1.6 + u * 0.5, 0.5 + (i % 2) * 0.3); return stretch(k, k, k); } },
+    ],
+  },
+  wizard: {
+    body(m) {
+      m.add(new L.CylinderGeometry(3.2, 3.4, 0.4, 24), "#8fcf74", [0, 0.2, 0]).add(new L.CylinderGeometry(1.7, 2.1, 6.6, 18), "#cfc6e6", [0, 3.6, 0]).add(new L.CylinderGeometry(2.6, 1.7, 0.7, 18), "#a99cd0", [0, 6.7, 0]).add(new L.CylinderGeometry(2.5, 2.5, 1.9, 18), "#e4def3", [0, 7.95, 0]);
+      m.box(0, 1.35, 1.95, 1.2, 2, 0.3, WOOD, 0.1).add(new L.SphereGeometry(0.1, 8, 6), GOLD, [0.35, 1.3, 2.15]);
+      for (const [y, a] of [[3.4, 0.7], [4.9, -0.6]]) m.add(new L.CylinderGeometry(0.42, 0.42, 0.3, 14).rotateX(Math.PI / 2).rotateY(a), "#6a5aa8", [Math.sin(a) * 1.75, y, Math.cos(a) * 1.75]);
+      return m;
+    },
+    parts: [
+      { make: (m) => m.add(new L.CylinderGeometry(0.04, 3, 3.5, 18), "#ffffff", [0, 10.6, 0]), tint: true },
+      { many: 6, look: "lit", make: (m) => m.add(new L.CylinderGeometry(0.38, 0.38, 0.12, 14).rotateX(Math.PI / 2), "#ffe27a"), move: (t, i) => { const a = i * Math.PI / 3; return at(Math.sin(a) * 2.5, 7.95, Math.cos(a) * 2.5, UP, a); } },
+      { many: 10, look: "lit", make: (m) => m.add(starShape.clone().scale(0.4, 0.4, 0.4), "#fff3a6"), tint: (b, i) => (i % 3 ? WHITE : SWEETS[i % 7]), move: (t, i, n, b) => { const a = t * (b && rush.has(b.id) ? 1.6 : 0.5) + i * Math.PI / 5; return at(Math.cos(a) * 3, 9.6 + Math.sin(t * 0.9 + i * 1.3) * 0.7, Math.sin(a) * 3, UP, t + i); } },
+      { look: "light", tint: () => glowOf("#c9b0ff"), make: () => shineOf(9, 9, 0.34) },
+    ],
+  },
   piste: { body: (m) => pisteBed(m, "piste"), parts: [] },
   pistebend: { body: (m) => pisteBed(m, "pistebend"), parts: [] },
   skistation: {
@@ -4130,7 +4184,7 @@ function sortParts() {
   for (const list of [town.blocks, town.loose]) for (const b of list) if (THINGS[b.s] && THINGS[b.s].parts.length) { if (!kinds.has(b.s)) kinds.set(b.s, []); kinds.get(b.s).push(b); }
   movers = []; rides.clear();
   for (const b of town.blocks) if (SHAPES[b.s].seats) rides.set(b.id, b);
-  wheels = town.blocks.filter((b) => SHAPES[b.s].seats || b.s === "windmill" || b.s === "fountain" || ["duckcircle", "horse", "keep", "castlegate", "neon", "lighttree", "lanterns", "glowshroom", "lightarch", "searchlight", "yeti", "hen", "balloons", "rainbowroad", "garage", "lighthouse", "cannon", "statue", "gumball", "penguins"].includes(b.s)).length;
+  wheels = town.blocks.filter((b) => SHAPES[b.s].seats || b.s === "windmill" || b.s === "fountain" || ["duckcircle", "horse", "keep", "castlegate", "neon", "lighttree", "lanterns", "glowshroom", "lightarch", "searchlight", "yeti", "hen", "balloons", "rainbowroad", "garage", "lighthouse", "cannon", "statue", "gumball", "penguins", "treasure", "wizard"].includes(b.s)).length;
   for (const s of Object.keys(THINGS)) for (const part of THINGS[s].parts) {
     const list = kinds.get(s) || [], many = part.many || 1;
     if (part.crowd) part.crowd.count = 0;
@@ -5164,6 +5218,7 @@ function showLand() {
   const button = (id, icon, text, more = "") => `<button class="piece act" id="${id}" ${more}><svg width="40" height="40" stroke-width="4.5">${icon}</svg><span>${text}</span></button>`;
   box.innerHTML = button("land-up", icons.up, tr("Hill", "Subir")) + button("land-down", icons.down, tr("Dig", "Cavar")) + button("land-flat", icons.flat, tr("Flat", "Llano")) +
     button("land-size", `<circle cx="20" cy="20" r="${[6, 11, 16][wideBrush]}" fill="currentColor"/>`, tr(["Small", "Medium", "Big"], ["Pequeño", "Mediano", "Grande"])[wideBrush]) + button("land-done", '<path d="M7 21l9 9 17-20"/>', tr("Done", "Listo"));
+  if (!mission) { $("land-down").hidden = !isOpen("lakes"); $("land-up").hidden = !isOpen("hills"); if ($(`land-${shaping}`).hidden) shaping = isOpen("hills") ? "up" : "down"; }
   for (const way of ["up", "down", "flat"]) on(`land-${way}`, () => { shaping = way; sound(way === "up" ? 300 : 420, way === "up" ? 480 : 280, 0.12, 0.09); trayLabels(); });
   on("land-size", () => { wideBrush = (wideBrush + 1) % 3; sound(360 + wideBrush * 90, 420 + wideBrush * 90, 0.08, 0.08); showPieces(); trayLabels(); });
   if (!mission || !mission.M.pieces.length) $("land-done").remove(); else on("land-done", () => choose(mission.M.pieces[0]));
@@ -5174,14 +5229,15 @@ let lineOf = "road", stroke = null;
 const dots = new L.InstancedMesh(new L.CylinderGeometry(1.1, 1.25, 0.24, 14), new L.MeshLambertMaterial({ transparent: true, opacity: 0.9 }), 400);
 dots.frustumCulled = false; dots.count = 0; dots.setColorAt(0, WHITE); scene.add(dots);
 function chooseLine() {
-  if (lockedBy(lineOf)) lineOf = "road";
+  if (lockedBy(lineOf)) lineOf = DRAWN.find((s) => !lockedBy(s)) || "road";
   stopChoosing(); tool = "draw"; setGhost(null); showPieces(); trayLabels(); sound(420, 760, 0.2, 0.1, "triangle");
   if (!told.has("draw")) { told.add("draw"); say(tr("Slide your finger on the grass to draw a road!", "¡Desliza el dedo por la hierba para dibujar una carretera!")); }
 }
 function showLines() {
   const box = $("pieces");
   $("colours").hidden = $("materials").hidden = true; box.dataset.page = "draw";
-  box.innerHTML = DRAWN.map((s) => `<button class="piece${lockedBy(s) ? " locked" : ""}" data-line="${s}" aria-label="${tr(SHAPES[s].name, SPANISH_NAMES[s])}"><img alt="" src="${pieceUrl(s)}"></button>`).join("");
+  const shut = DRAWN.filter(lockedBy).sort((a, b) => comesAt(a) - comesAt(b))[0];
+  box.innerHTML = DRAWN.filter((s) => !lockedBy(s) || s === shut).map((s) => `<button class="piece${lockedBy(s) ? " locked" : ""}" data-line="${s}" aria-label="${tr(SHAPES[s].name, SPANISH_NAMES[s])}"><img alt="" src="${pieceUrl(s)}"></button>`).join("");
   box.querySelectorAll("[data-line]").forEach((el) => el.addEventListener("click", () => {
     const s = el.dataset.line;
     if (lockedBy(s)) { sayLocked(s); return; }
@@ -5385,13 +5441,16 @@ function stepBack(from, to) {
   pictureSoon();
   return true;
 }
+const staysHere = (s) => mayStay(s, save.missions.done, save.kept);
+const shutStep = (t) => { if (!t || mission || townNow < 0 || ![...t.blocks, ...t.loose].some((b) => !staysHere(b.s))) return false; sound(240, 180, 0.15, 0.12, "triangle"); say(tr("Some of that is still locked. Win missions first!", "Hay cosas que siguen bloqueadas. ¡Primero gana misiones!")); return true; };
 function undo() {
+  if (shutStep(past[past.length - 1])) return;
   const fallen = town.loose.length;
   if (!stepBack(past, future)) return;
   sound(300, 620, 0.16, 0.18, "triangle");
   if (fallen && !town.loose.length) { say(tr("All fixed!", "¡Arreglado!")); [0, 1, 2].forEach((i) => sound(noteAt(4 + i * 4), noteAt(4 + i * 4), 0.3, 0.14, "sine", i * 0.08)); }
 }
-function redo() { if (stepBack(future, past)) sound(620, 300, 0.16, 0.18, "triangle"); }
+function redo() { if (shutStep(future[future.length - 1])) return; if (stepBack(future, past)) sound(620, 300, 0.16, 0.18, "triangle"); }
 function sweep() {
   const loose = withLoose().loose;
   if (!loose.length) return;
@@ -5703,7 +5762,7 @@ function showActions() {
     button("act-turn", '<path d="M32 26a13 13 0 1 1 0-12M33 5v10H23"/>', tr("Turn it", "Girar")) +
     button("act-copy", '<path d="M15 15h19v19H15zM10 25H6V6h19v4"/>', tr("One more", "Otro igual"))) +
     button("act-away", '<path d="M8 12h24M16 12V7h8v5M11 12l2 22h14l2-22M17 18v10M23 18v10"/>', tr("Take away", "Quitar")) +
-    (chosen.length === 1 && plain(one.s) ? button("act-size", '<path d="M6 14h28v14H6zM11 14V9h5v5M24 14V9h5v5M2 36h36"/>', tr("Size", "Tamaño")) : "") +
+    (chosen.length === 1 && plain(one.s) && (mission || isOpen("size")) ? button("act-size", '<path d="M6 14h28v14H6zM11 14V9h5v5M24 14V9h5v5M2 36h36"/>', tr("Size", "Tamaño")) : "") +
     (partsOf > 1 && !many ? button("act-all", '<path d="M5 13V5h8M27 5h8v8M35 27v8h-8M13 35H5v-8M13 13h14v14H13z"/>', tr("All of it", "Todo junto")) : "") + severalButton;
   if (!carry) on("act-many", () => { many = !many; if (!many) choosePieces(chosen.length === 1 ? chosen : [], true); else { drawChosen(); showPieces(); trayLabels(); say(tr("Tap things, or slide your finger over them!", "¡Toca cosas o pasa el dedo por encima!")); } });
   if (some && !carry) {
@@ -7051,6 +7110,8 @@ const PRIZE_LINES = {
   pirates: [["Arr! Give me all your bananas!", "¡Al abordaje! ¡Dame todos tus plátanos!"], ["Captain, we are on the grass!", "¡Mi capitán, que estamos en la hierba!"]],
   hen: [["Cluck! Mind the egg!", "¡Cocorocó! ¡Cuidado con el huevo!"], ["Breakfast for a hundred Bips!", "¡Desayuno para cien Bips!"]],
   moon: [["Shh! The moon is asleep.", "¡Chsss! La luna está dormida."], ["Swing up to the stars!", "¡Columpio hasta las estrellas!"]],
+  treasure: [["Gold! And one old sock.", "¡Oro! Y un calcetín viejo."], ["Shh! It is a pirate secret!", "¡Chsss! ¡Es un secreto pirata!"]],
+  wizard: [["Abracadabra! Now you are a frog!", "¡Abracadabra! ¡Ahora eres una rana!"], ["Oops! My soup is flying!", "¡Uy! ¡Mi sopa está volando!"]],
   iceslide: [["Penguins first!", "¡Primero los pingüinos!"], ["On your tummy! Wheee!", "¡De barriga! ¡Yujuuu!"]],
 };
 function prizeTap(b, at) {
@@ -7073,6 +7134,8 @@ function prizeTap(b, at) {
   else if (b.s === "pirates") { [0, 0.35, 0.7].forEach((d) => sound(150, 40, 0.4, 0.2, "triangle", d)); [-1, 1].forEach((e, i) => setTimeout(() => burst(new V(e * 2.6, 2, 0.5).applyMatrix4(baseOf(b)), 26, PARTY, 6, 0.32), i * 350)); }
   else if (b.s === "hen") { [0, 0.16, 0.32, 0.52].forEach((d, i) => sound(i === 3 ? 520 : 640, i === 3 ? 1050 : 520, i === 3 ? 0.4 : 0.1, 0.08, "sawtooth", d)); burst(at(3), 24, ["#ffffff", COLOURS[b.c][1], "#f0d06a"], 5, 0.3, 4); }
   else if (b.s === "moon") { tune([12, 9, 7, 4, 7, 12], 0.24, "sine", 0.5); burst(at(6), 26, ["#fff3a6", "#ffffff", "#b9c4ff"], 4, 0.26, 2); }
+  else if (b.s === "treasure") { tune([12, 16, 19, 24, 19, 24], 0.07, "sine"); burst(at(2), 34, ["#ffcf3a", "#ffe894", "#ea4f5c", "#4fb0ff"], 5, 0.28, 3); }
+  else if (b.s === "wizard") { tune([0, 6, 3, 9, 6, 12, 18], 0.1, "sine", 0.35); burst(at(10), 34, ["#c9b0ff", "#fff3a6", "#8fd8ff"], 5, 0.3, 2); bipsCheer(null); }
   else if (b.s === "ufo") { for (let i = 0; i < 5; i++) sound(300 + i * 90, 700 + i * 90, 0.16, 0.06, "sine", i * 0.13); burst(at(6.6), 22, ["#b7ffcf", "#ffffff", "#ffd23f"], 5, 0.24, 2); }
   else { giggle(); [0, 0.14, 0.3].forEach((d) => sound(720, 480, 0.1, 0.06, "square", d)); burst(at(1.6), 18, ["#ffffff", "#c9e9f9"], 3.4, 0.26); }
 }
@@ -7596,7 +7659,7 @@ function lookOnly(quiet) {
 }
 on("stop", () => lookOnly());
 on("drop", () => { if (carry) { const was = [...carry.from]; choosePieces([], true); chosen = was; drawChosen(); showPieces(); trayLabels(); } else setGhost(null); sound(420, 260, 0.1, 0.08, "triangle"); });
-on("go-build", () => { choose(PAGES[page][2].includes(lastPiece) || SHAPES[lastPiece].sized ? lastPiece : PAGES[page][2].find((s) => !lockedBy(s)) || "short"); });
+on("go-build", () => { choose(PAGES[page][2].includes(lastPiece) || SHAPES[lastPiece].sized ? lastPiece : firstOn(page) || "short"); });
 on("go-hills", chooseLand);
 on("go-draw", chooseLine);
 on("go-take", () => { tool = "take"; setGhost(null); showPieces(); trayLabels(); sound(500, 300, 0.1, 0.09); say(tr("Tap what you want to take away!", "¡Toca lo que quieres quitar!")); });
@@ -7657,7 +7720,7 @@ function openPrizes() {
 const named = new Set();
 function buildTray() {
   $("tabs").innerHTML = Object.entries(PAGES).filter(([id]) => id !== "mission").map(([id, [name, s]]) => `<button data-page="${id}" aria-label="${name}"><img alt="" src="${pieceUrl(s)}"></button>`).join("");
-  $("tabs").querySelectorAll("button").forEach((el) => el.addEventListener("click", () => { stopChoosing(); page = el.dataset.page; showPieces(); const first = PAGES[page][2][page === "blocks" ? 1 : 0]; if (page === "prizes") openPrizes(); else choose(first); el.blur(); }));
+  $("tabs").querySelectorAll("button").forEach((el) => el.addEventListener("click", () => { stopChoosing(); page = el.dataset.page; showPieces(); const first = page === "blocks" ? "short" : firstOn(page); if (page === "prizes") openPrizes(); else choose(first); el.blur(); }));
   $("colours").innerHTML = COLOURS.map(([name, c, es], i) => `<button data-c="${i}" aria-label="${tr(name, es)}" style="background:${c}"></button>`).join("");
   $("colours").querySelectorAll("button").forEach((el) => el.addEventListener("click", () => { if (tool === "pick") { paintChosen({ c: Number(el.dataset.c) }); el.blur(); return; } colour = Number(el.dataset.c); if (ready(tool)) ownColour[tool] = colour; else blockColour = colour; recolour(); el.blur(); }));
   $("materials").innerHTML = MATERIALS.map((m, i) => `<button data-m="${i}" class="${m}">${tr(["Plain", "Glass", "Grass"], ["Liso", "Cristal", "Hierba"])[i]}</button>`).join("");
@@ -7701,6 +7764,23 @@ let resizeSoon = false;
 const shelf = {};
 let turnedPage = false, lastPiece = "long";
 const HILLS_ICON = '<svg viewBox="0 0 60 46" width="68" height="52" stroke="none"><path d="M1 45 22 8l11 18 8-10 18 29z" fill="#7cc162"/><path d="m22 8 9 15-6-2-4 4-4-4-3 1z" fill="#fff"/><path d="M34 45q-3-9 8-9t12 9z" fill="#4db9ee"/></svg>';
+const comesAt = (s) => { const id = WON_BY[s] || ""; return WAY.findIndex((g) => g.id === id[0]) * 5 + Number(id.slice(1)); };
+function onShelf(id) {
+  if (id === "mission") return PAGES.mission[2];
+  const shut = PAGES[id][2].filter(lockedBy), next = id === "prizes" ? shut[0] : shut.sort((a, b) => comesAt(a) - comesAt(b))[0];
+  return PAGES[id][2].filter((s) => !lockedBy(s)).concat(next || []);
+}
+const firstOn = (id) => PAGES[id][2].find((s) => !lockedBy(s));
+function showTabs() {
+  if (mission) return;
+  const groups = [...$("tabs").children];
+  for (const el of groups) {
+    const s = lockedBy(PAGES[el.dataset.page][1]) ? firstOn(el.dataset.page) : PAGES[el.dataset.page][1];
+    el.hidden = !s;
+    if (s && el.dataset.s !== s) { el.dataset.s = s; el.firstChild.src = pieceUrl(s); sharp(); }
+  }
+  groups[0].hidden = groups.slice(1).every((el) => el.hidden);
+}
 function showPieces() {
   $("tray").dataset.mode = modeNow(); $("mode").firstChild.textContent = MODE_NAMES[modeNow()] || "";
   if (modeNow() === "look") { showCity(); return; }
@@ -7708,20 +7788,21 @@ function showPieces() {
   if (tool === "pick") { showActions(); return; }
   if (tool === "land") { showLand(); return; }
   if (tool === "draw") { showLines(); return; }
-  const list = PAGES[page][2], box = $("pieces");
+  showTabs();
+  const list = onShelf(page), box = $("pieces");
   const land = !!(mission && mission.M.brush);
   if (!list.length && !land) { box.innerHTML = ""; box.dataset.page = ""; $("colours").hidden = $("materials").hidden = true;  return; }
   $("colours").hidden = noColours(); $("materials").hidden = page !== "blocks";
-  const room = Math.max(3, Math.floor((box.clientWidth - 2) / 76) - ((page === "blocks" && !mission && save.step >= LEARNED) || land ? 1 : 0)), many = list.length > room ? room - 1 : room, sets = Math.ceil(list.length / many);
+  const room = Math.max(3, Math.floor((box.clientWidth - 2) / 76) - ((page === "blocks" && !mission && isOpen("size")) || land ? 1 : 0)), many = list.length > room ? room - 1 : room, sets = Math.ceil(list.length / many);
   
   if (list.includes(tool) && !turnedPage) shelf[page] = Math.floor(list.indexOf(tool) / many);
   turnedPage = false;
-  const from = Math.min(shelf[page] || 0, sets - 1) * many, now = `${page} ${from} ${many} ${save.step >= LEARNED}${mission ? `${mission.M.id} ${mission.M.most ? leftOf(list[0]) : ""}` : [...GIFTS, ...PRIZE_LIST].filter(lockedBy).length}`;
+  const from = Math.min(shelf[page] || 0, sets - 1) * many, now = `${page} ${from} ${many} ${isOpen("size")}${mission ? `${mission.M.id} ${mission.M.most ? leftOf(list[0]) : ""}` : save.missions.done.length}`;
   if (box.dataset.page !== now) {
     box.dataset.page = now;
     box.innerHTML = list.slice(from, from + many).map((s) => `<button class="piece${lockedBy(s) ? " locked" : ""}${page === "prizes" ? " prize" : ""}" data-s="${s}" aria-label="${tr(SHAPES[s].name, SPANISH_NAMES[s])}"><img alt="">${mission && (mission.M.most || {})[s] ? `<u>${leftOf(s)}</u>` : ""}</button>`).join("") +
       (sets > 1 ? `<button class="piece" id="more" aria-label="${tr("More pieces", "Más piezas")}"><svg width="40" height="40" stroke-width="6"><path d="M14 7l13 13-13 13"/></svg><i>${Array.from({ length: sets }, (_, i) => (i === from / many ? "●" : "○")).join("")}</i></button>` : "");
-    if (page === "blocks" && !mission && save.step >= LEARNED) {
+    if (page === "blocks" && !mission && isOpen("size")) {
       const el = document.createElement("button");
       el.className = "piece act"; el.id = "any-size"; el.innerHTML = `<img alt=""><span></span>`;
       if (from) box.prepend(el); else box.insertBefore(el, $("more") && many < 4 ? $("more") : box.children[4] || null);
@@ -7753,8 +7834,7 @@ function trayLabels() {
     const now = chosen[0];
     mark($("colours"), (el) => now && Number(el.dataset.c) === now.c); mark($("materials"), (el) => now && Number(el.dataset.m) === now.m);
   }
-  $("tabs").querySelector('[data-page="prizes"]').hidden = save.step < LEARNED;
-  for (const id of ["tracks", "city", "fun", "nature"]) $("tabs").querySelector(`[data-page="${id}"]`).hidden = save.step < 5;
+  showTabs();
 }
 function labels() {
   showCount();
@@ -7763,7 +7843,8 @@ function labels() {
   $("undo").parentNode.hidden = !past.length && !future.length;
   $("undo").disabled = !past.length; $("redo").style.visibility = future.length ? "visible" : "hidden";
   $("take").disabled = !town.blocks.length && !town.loose.length;
-  $("pick").hidden = $("go-hills").hidden = $("go-draw").hidden = save.step < LEARNED;
+  $("pick").hidden = save.step < LEARNED;
+  $("go-draw").hidden = !isOpen("draw"); $("go-hills").hidden = !isOpen("hills") && !isOpen("lakes");
   $("pick").disabled = $("go-take").disabled = $("take").disabled;
   $("mode").hidden = save.step < 3 && town.blocks.length < 3;
   $("life").hidden = !alive && !roadList.length && !rides.size;
@@ -7920,7 +8001,25 @@ const GROUPS = [
     { id: "j5", icon: "lighttree", say: ["A party at night! Put 4 different lights and a bouncy castle. Then tap the sun.", "¡Fiesta de noche! Pon 4 luces distintas y un castillo hinchable. Luego toca el sol."], pieces: ["bouncy", "lighttree", "neon", "lanterns", "lightarch", "glowshroom", "searchlight"],
       start: [["house", 1, 0, 2, 0, 5], ["icecream", 27, 0, 2, 0, 6], ["campfire", 25, 0, 18], ["tree", 2, 0, 19]], goals: [["kinds", ["lighttree", "neon", "lanterns", "lightarch", "glowshroom", "searchlight"], 4], ["count", "bouncy", 1], ["dark"]], solve: [["lighttree", 9, 0, 14, 0, 0], ["neon", 14, 0, 17, 0, 7], ["lanterns", 18, 0, 14, 0, 1], ["glowshroom", 6, 0, 18, 0, 6], ["bouncy", 12, 0, 4, 0, 6]] },
   ] },
+  { id: "k", name: ["Castles and dragons", "Castillos y dragones"], hat: "🧙", missions: [
+    { id: "k1", icon: "horse", say: ["The horses need a home! Put a stable and 2 horses.", "¡Los caballos necesitan una casa! Pon un establo y 2 caballos."], pieces: ["stable", "horse", "tree", "flowers"],
+      start: [["tree", 3, 0, 4], ["tree", 29, 0, 7], ["flowers", 27, 0, 18]], goals: [["count", "stable", 1], ["count", "horse", 2]], solve: [["stable", 6, 0, 6, 0, 0], ["horse", 20, 0, 9, 0, 4], ["horse", 24, 0, 13, 0, 8]] },
+    { id: "k2", icon: "castlegate", say: ["Close the road with a gate! Then put 2 walls next to it.", "¡Cierra la carretera con una puerta! Luego pon 2 muros al lado."], pieces: ["castlegate", "castlewall", "road"], car: "van",
+      start: [...line("road", 3, 15, 3, 0, 3, 0), ...line("road", 3, 15, 15, 0, 3, 0), ["house", 22, 0, 3, 0, 0], ["tree", 8, 0, 5], ["tree", 24, 0, 20]], goals: [["join", 0, 3], ["count", "castlegate", 1], ["count", "castlewall", 2]],
+      solve: [["castlegate", 13, 0, 12, 0], ["castlewall", 7, 0, 12, 0, 5], ["castlewall", 20, 0, 12, 0, 5]] },
+    { id: "k3", icon: "keep", say: ["Build 2 castle towers up to the stars!", "¡Haz 2 torres de castillo hasta las estrellas!"], pieces: ["keep"],
+      start: [["castlewall", 17, 0, 12, 0, 5], ["tree", 6, 0, 8], ["flowers", 28, 0, 18]], goals: [["touch", 14, 14, 12], ["touch", 25, 20, 12]], solve: [...pile("keep", 3, 13, 11, 5), ...pile("keep", 4, 24, 11, 0)] },
+    { id: "k4", icon: "castle", say: ["The king wants a big castle, 2 walls and a stable!", "¡El rey quiere un gran castillo, 2 muros y un establo!"], pieces: ["castle", "castlewall", "stable", "horse", "tree"],
+      start: [["tree", 3, 0, 5], ["tree", 5, 0, 20], ["flowers", 16, 0, 21]], goals: [["count", "castle", 1], ["count", "castlewall", 2], ["count", "stable", 1]], solve: [["castle", 8, 0, 3, 0, 5], ["castlewall", 1, 0, 13, 0, 5], ["castlewall", 23, 0, 16, 0, 5], ["stable", 24, 0, 2, 0, 0]] },
+    { id: "k5", icon: "dragon", say: ["A party for dragons! Put 2 dragons and 1 fire. Then tap the sun.", "¡Una fiesta de dragones! Pon 2 dragones y 1 hoguera. Luego toca el sol."], pieces: ["dragon", "campfire", "tree", "flowers"],
+      start: [["castle", 10, 0, 0, 0, 5], ["tree", 3, 0, 4], ["tree", 29, 0, 5]], goals: [["count", "dragon", 2], ["count", "campfire", 1], ["dark"]], solve: [["dragon", 3, 0, 14, 0, 3], ["dragon", 24, 0, 14, 0, 6], ["campfire", 15, 0, 17, 0, 1]] },
+  ] },
 ];
+const WAY = [..."abfcedgihjk"].map((id) => GROUPS.find((g) => g.id === id)), START = 3;
+const starsIn = (g, done) => g.missions.filter((M) => done.includes(M.id)).length;
+const openGroups = (done) => { const many = START + WAY.filter((g) => starsIn(g, done) >= 3).length; return WAY.filter((g, i) => i < many || starsIn(g, done)); };
+const firstOf = (g, done) => g.missions.find((M) => !done.includes(M.id));
+const openNow = (done) => openGroups(done).filter((g) => firstOf(g, done)).sort((a, b) => starsIn(a, done) - starsIn(b, done)).map((g) => firstOf(g, done));
 const MISSIONS = GROUPS.flatMap((g) => g.missions);
 const missionBlock = ([s, x, y, z, r = 0, c]) => ({ id: ++lastId, s, x: x + INX, y: y ?? groundOf(s, r, x + INX, z + INZ), z: z + INZ, r, c: c ?? SHAPES[s].first ?? 0, m: 0 });
 const spotOf = (b) => `${b.s} ${b.x} ${b.y} ${b.z} ${b.r}`;
@@ -8062,13 +8161,14 @@ function checkGoals() {
   if (good && !M.won) M.waiting = setTimeout(() => { if (mission === M && !falling && showGoals()) win(); }, 700);
 }
 function win() {
-  const { M } = mission, group = groupOf(M), was = groupDone(group), had = PRIZES[group.id].filter(hasPrize);
+  const { M } = mission, group = groupOf(M), was = groupDone(group), had = PRIZES[group.id].filter(hasPrize), first = !save.missions.done.includes(M.id), groups = openGroups(save.missions.done);
   mission.won = true;
   if (!save.missions.done.includes(M.id)) save.missions.done.push(M.id);
   save.missions.now = null; store(); countHats();
   setGhost(null); clearHelp();
   tool = "none"; trayLabels();
-  const next = group.missions[group.missions.indexOf(M) + 1], hat = !was && groupDone(group), prize = PRIZES[group.id].find((s) => !had.includes(s) && hasPrize(s));
+  const done = save.missions.done, next = firstOf(group, done), hat = !was && groupDone(group), prize = PRIZES[group.id].find((s) => !had.includes(s) && hasPrize(s));
+  const gifts = first ? WINS[M.id] : [], newGroup = openGroups(done).find((g) => !groups.includes(g));
   if (M.car) nextKind = KINDS.includes(M.car) ? KINDS.indexOf(M.car) : 0;
   setAlive(true, true); showAll();
   if (hero && stars.length && M.goals[0][0] === "walk") {
@@ -8079,12 +8179,23 @@ function win() {
   for (let i = 0; i < 5; i++) setTimeout(() => { if (mission && mission.M === M) burst(new V(goal.x + (i - 2) * 5, 5, goal.z), 34, PARTY, 7, 0.32); }, i * 260);
   [0, 4, 7, 12, 7, 12, 16].forEach((n, i) => sound(noteAt(n), noteAt(n), 0.35, 0.13, "triangle", i * 0.13));
   bipsCheer(null);
-  say(prize ? tr(`Hooray! You won a prize! ${SHAPES[prize].name}!`, `¡Hurra! ¡Has ganado un premio! ¡${SPANISH_NAMES[prize]}!`) : hat ? tr("Hooray! All five! The Bips have a new hat!", "¡Hurra! ¡Las cinco! ¡Los Bips tienen un gorro nuevo!") : pick([tr("You did it!", "¡Lo has conseguido!"), tr("Hooray! Well done!", "¡Hurra! ¡Muy bien!"), tr("Wow! Great work!", "¡Hala! ¡Qué bien!")]));
+  say(prize ? tr(`Hooray! You won a prize! ${SHAPES[prize].name}!`, `¡Hurra! ¡Has ganado un premio! ¡${SPANISH_NAMES[prize]}!`) : gifts.length === 1 ? tr(`Hooray! You won this: ${giftName(gifts[0])}!`, `¡Hurra! Has ganado esto: ¡${giftName(gifts[0])}!`) : gifts.length && !hat ? tr("Hooray! New things for your towns!", "¡Hurra! ¡Cosas nuevas para tus ciudades!") : hat ? tr("Hooray! All five! The Bips have a new hat!", "¡Hurra! ¡Las cinco! ¡Los Bips tienen un gorro nuevo!") : pick([tr("You did it!", "¡Lo has conseguido!"), tr("Hooray! Well done!", "¡Hurra! ¡Muy bien!"), tr("Wow! Great work!", "¡Hala! ¡Qué bien!")]));
   $("tray").hidden = $("build").hidden = $("help").hidden = true; $("won").hidden = false;
-  if (prize) $("won").innerHTML = `<img alt="" src="${pieceUrl(prize)}"><strong>🎁 ${tr(SHAPES[prize].name, SPANISH_NAMES[prize])}${hat ? ` <small>${tr("and a new hat", "y un gorro nuevo")} ${group.hat}</small>` : ""}</strong>${save.step >= LEARNED ? `<button id="use-prize">${tr("Put it in my town", "Ponlo en mi ciudad")}</button>` : ""}<button id="next">${next ? tr("Next", "Otra") : tr("Missions", "Misiones")} ▶</button>`;
-  else $("won").innerHTML = `<b>${hat ? group.hat : "⭐"}</b><strong>${hat ? tr("A new hat!", "¡Un gorro nuevo!") : tr("You did it!", "¡Muy bien!")}</strong><button id="next">${next ? tr("Next mission", "Otra misión") : tr("All missions", "Las misiones")} ▶</button>`;
-  if (prize) { sharp(); if ($("use-prize")) on("use-prize", () => { openTown(lastTown); page = "prizes"; showPieces(); choose(prize); }); }
+  const more = [prize ? `🎁 ${tr(SHAPES[prize].name, SPANISH_NAMES[prize])}` : "", hat ? `${group.hat} ${tr("A new hat!", "¡Un gorro nuevo!")}` : "", newGroup ? `🔓 ${tr(...newGroup.name)}` : ""].filter(Boolean);
+  $("won").innerHTML = (gifts.length ? `<div class="gifts${gifts.length + (prize ? 1 : 0) > 2 ? " many" : ""}">${giftPictures([...(prize ? [prize] : []), ...gifts], more.length ? 3 : 5)}</div>` : `<b>⭐</b>`) + `<strong>${gifts.length === 1 && !more.length ? giftName(gifts[0]) : gifts.length ? tr("New things!", "¡Cosas nuevas!") : tr("You did it!", "¡Muy bien!")}${more.map((t) => `<small>${t}</small>`).join("")}</strong>` +
+    (gifts.length ? `<button id="use-prize">${tr("Put it in my town", "Ponlo en mi ciudad")}</button>` : "") + `<button id="next">${next ? tr("Next", "Otra") : tr("Missions", "Misiones")} ▶</button>`;
+  sharp();
+  if (gifts.length) on("use-prize", () => useGift(prize || gifts[0]));
   on("next", () => { if (next) openMission(next); else missionScreen(); });
+}
+function useGift(s) {
+  openTown(lastTown);
+  if (townNow < 0) return;
+  if (s === "hills" || s === "lakes") { chooseLand(); return; }
+  if (s === "draw") { chooseLine(); return; }
+  if (s === "size") { page = "blocks"; newSize(); return; }
+  page = Object.keys(PAGES).find((k) => k !== "mission" && PAGES[k][2].includes(s)) || page;
+  showPieces(); choose(s); showPieces(); trayLabels();
 }
 function heroSpot() {
   const [x, y, z] = placeIn(mission.M.from), grid = gridOf(town.blocks);
@@ -8180,12 +8291,13 @@ let showingMissions = false, missionPage = null;
 function missionScreen() {
   home();
   showingMissions = true;
-  const done = new Set(save.missions.done), pages = Math.ceil(GROUPS.length / 5), undone = GROUPS.findIndex((g) => !groupDone(g));
-  missionPage = Math.min(pages - 1, missionPage ?? Math.max(0, Math.floor((mission ? GROUPS.indexOf(groupOf(mission.M)) : undone) / 5)));
+  const done = new Set(save.missions.done), groups = openGroups(save.missions.done), pages = Math.ceil(groups.length / 5), undone = groups.findIndex((g) => !groupDone(g));
+  missionPage = Math.min(pages - 1, missionPage ?? Math.max(0, Math.floor((mission ? groups.indexOf(groupOf(mission.M)) : undone) / 5)));
   const turn = (way, words) => `<button class="turn" data-turn="${way}" aria-label="${words}" ${missionPage + way < 0 || missionPage + way >= pages ? 'style="visibility:hidden"' : ""}><svg viewBox="0 0 24 24"><path d="${way > 0 ? "M9 5l7 7-7 7" : "M15 5l-7 7 7 7"}"/></svg></button>`;
-  $("home").innerHTML = `<div id="missions"><h2>${turn(-1, tr("Back", "Atrás"))}${tr("Missions", "Misiones")} <span>⭐ ${missionsDone()}/${MISSIONS.length}</span>${turn(1, tr("More missions", "Más misiones"))}</h2>${GROUPS.slice(missionPage * 5, missionPage * 5 + 5).map((g) => `<section><h3>${tr(...g.name)}</h3>${g.missions.map((M, i) => {
-    const open = i < 2 || done.has(M.id) || g.missions.slice(0, i).filter((o) => done.has(o.id)).length >= i - 1;
-    return `<button class="mission${done.has(M.id) ? " done" : ""}" data-mission="${M.id}" ${open ? "" : "disabled"} aria-label="${tr(...M.say)}"><i>${i + 1}</i><img alt="" src="${pieceUrl(M.icon)}"><b>${done.has(M.id) ? "⭐" : open ? "" : "🔒"}</b></button>`; }).join("")}${PRIZES[g.id].map((s, i) => `<button class="won${hasPrize(s) ? "" : " no"}" data-prize="${s}" aria-label="${tr(SHAPES[s].name, SPANISH_NAMES[s])}"><img alt="" src="${pieceUrl(s)}">${i ? `<em class="${groupDone(g) ? "" : "no"}">${g.hat}</em>` : ""}</button>`).join("")}</section>`).join("")}</div>`;
+  $("home").innerHTML = `<div id="missions"><h2>${turn(-1, tr("Back", "Atrás"))}${tr("Missions", "Misiones")} <span>⭐ ${missionsDone()}/${MISSIONS.length}</span>${turn(1, tr("More missions", "Más misiones"))}</h2>${groups.slice(missionPage * 5, missionPage * 5 + 5).map((g) => `<section><h3>${tr(...g.name)}</h3>${g.missions.map((M, i) => {
+    const now = firstOf(g, save.missions.done), open = done.has(M.id) || M === now;
+    if (!open && i > g.missions.indexOf(now) + 1) return "<span></span>";
+    return `<button class="mission${done.has(M.id) ? " done" : ""}" data-mission="${M.id}" ${open ? "" : "disabled"} aria-label="${tr(...M.say)}"><i>${i + 1}</i><img alt="" src="${pieceUrl(M.icon)}"><b>${done.has(M.id) ? "⭐" : open ? "🎁" : "🔒"}</b></button>`; }).join("")}${PRIZES[g.id].map((s, i) => `<button class="won${hasPrize(s) ? "" : " no"}" data-prize="${s}" aria-label="${tr(SHAPES[s].name, SPANISH_NAMES[s])}"><img alt="" src="${pieceUrl(s)}">${i ? `<em class="${groupDone(g) ? "" : "no"}">${g.hat}</em>` : ""}</button>`).join("")}</section>`).join("")}${groups.length < WAY.length && missionPage === pages - 1 && groups.length % 5 ? `<p>🔒 ${tr("Win 3 stars in a group to open a new one!", "¡Gana 3 estrellas en un grupo para abrir otro!")}</p>` : ""}</div>`;
   sharp();
   $("home").querySelectorAll("[data-turn]").forEach((el) => el.addEventListener("click", () => { missionPage += Number(el.dataset.turn); sound(520, 700, 0.09, 0.08); missionScreen(); }));
   $("home").querySelectorAll("[data-prize]").forEach((el) => el.addEventListener("click", () => { const s = el.dataset.prize; if (hasPrize(s)) { say(tr(`${SHAPES[s].name}! It is in your towns.`, `¡${SPANISH_NAMES[s]}! Está en tus ciudades.`)); giggle(); } else openPrize(s); }));
@@ -8202,6 +8314,7 @@ const HATS = {
   h: (m) => m.add(new L.CylinderGeometry(0.4, 0.46, 0.16, 18), "#4a4458", [0, 1.06, 0]).box(0, 1.08, -0.72, 0.12, 0.07, 0.6, "#ea4f5c", 0.03).add(new L.CylinderGeometry(0.22, 0.24, 0.05, 9), "#ffffff", [0.02, 1.16, 0.02]).add(new L.SphereGeometry(0.1, 8, 6), "#ffc02e", [0.02, 1.19, 0.02]),
   i: (m) => m.add(new L.SphereGeometry(0.4, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), "#27b3a5", [0, 0.92, 0]).add(new L.SphereGeometry(0.12, 8, 6), "#ffffff", [0, 1.36, 0]).add(new L.CylinderGeometry(0.44, 0.44, 0.1, 18), "#ffffff", [0, 0.96, 0]).box(0, 1.04, 0.4, 0.6, 0.22, 0.12, "#ff9636", 0.05).box(0, 1.04, 0.47, 0.5, 0.14, 0.04, "#8fd8ff", 0.03),
   j: (m) => { m.add(new L.CylinderGeometry(0.4, 0.42, 0.14, 18), "#ffffff", [0, 1.04, 0]).add(new L.CylinderGeometry(0.16, 0.18, 0.18, 12), "#3a86dc", [0, 1.18, 0]).add(new L.SphereGeometry(0.15, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), "#6fb8ff", [0, 1.26, 0]); return heart(m, 0, 1.05, 0.43, 0.16); },
+  k: (m) => { m.add(new L.CylinderGeometry(0.5, 0.52, 0.06, 18), "#5b46a8", [0, 1.0, 0]).add(new L.CylinderGeometry(0.03, 0.32, 0.75, 14), "#7a5bd0", [0, 1.4, 0]).add(new L.CylinderGeometry(0.33, 0.34, 0.1, 14), "#ffd23f", [0, 1.07, 0]).add(new L.SphereGeometry(0.08, 8, 6), "#ffd23f", [0, 1.79, 0]); for (const [a, y, out] of [[0, 1.27, 0.24], [2.2, 1.4, 0.18], [4.2, 1.3, 0.22]]) m.add(new L.SphereGeometry(0.055, 8, 6), "#fff3a6", [Math.sin(a) * out, y, Math.cos(a) * out]); return m; },
 };
 const hatCrowds = GROUPS.map((g) => crowdOf(HATS[g.id](new Maker()).done(), MOST_BIPS + 2));
 let hatsWon = [];
@@ -8224,17 +8337,32 @@ const WISHES = {
   skyscraper: ["skyscraper", tr("Build something really, really tall!", "¡Haz algo muy, muy alto!")],
 };
 WISHES.road[0] = "road";
-const lockedBy = (s) => { const step = STEPS.find((t) => t.gifts.includes(s)); return mission ? null : step && !save.album.includes(step.id) ? step.id : PRIZE_LIST.includes(s) && !hasPrize(s) ? "prize" : null; };
+const isOpen = (s) => (PRIZE_LIST.includes(s) ? hasPrize(s) : unlocked(s, save.missions.done, save.kept));
+const lockedBy = (s) => (mission || isOpen(s) ? null : PRIZE_LIST.includes(s) ? "prize" : WON_BY[SHAPES[s] && SHAPES[s].sized ? "size" : s]);
 const prizeGroup = (s) => GROUPS.find((g) => PRIZES[g.id].includes(s)), starsOf = (g) => g.missions.filter((M) => save.missions.done.includes(M.id)).length, hasPrize = (s) => starsOf(prizeGroup(s)) >= needFor(s);
-const openIn = (g) => g.missions.find((M, i) => !save.missions.done.includes(M.id) && (i < 2 || g.missions.slice(0, i).filter((o) => save.missions.done.includes(o.id)).length >= i - 1));
+const wayTo = (g) => (openGroups(save.missions.done).includes(g) && firstOf(g, save.missions.done)) || openNow(save.missions.done)[0];
+const TOOL_LOOKS = { size: ["📏", "Any size", "Cualquier tamaño"], draw: ["✏️", "Draw", "Dibujar"], hills: ["⛰️", "Make hills", "Hacer montañas"], lakes: ["🦆", "Dig lakes", "Cavar lagos"] };
+const giftName = (s) => (TOOL_LOOKS[s] ? tr(TOOL_LOOKS[s][1], TOOL_LOOKS[s][2]) : tr(SHAPES[s].name, SPANISH_NAMES[s]));
+const giftPicture = (s) => (TOOL_LOOKS[s] ? `<i class="tool" role="img" aria-label="${giftName(s)}">${TOOL_LOOKS[s][0]}</i>` : `<img alt="${giftName(s)}" src="${pieceUrl(s)}">`);
+const giftPictures = (list, most) => list.slice(0, most).map(giftPicture).join("") + (list.length > most ? `<u>+${list.length - most}</u>` : "");
 function openPrize(s) {
-  const g = prizeGroup(s), need = needFor(s), stars = starsOf(g), next = openIn(g), name = tr(SHAPES[s].name, SPANISH_NAMES[s]);
-  panel(`<h2>🎁 ${name}</h2><div id="prize"><img alt="" src="${pieceUrl(s)}"><div><h3>${tr(...g.name)}</h3><p class="stars">${Array.from({ length: need }, (_, i) => `<i class="${i < stars ? "" : "no"}">⭐</i>`).join("")}</p><button id="win-it">${tr("Play and win it!", "¡Juega y gánalo!")} ▶</button></div></div>`);
+  const g = prizeGroup(s), need = needFor(s), stars = starsOf(g);
+  lockedPanel(s, "🎁", `<h3>${tr(...g.name)}</h3><p class="stars">${Array.from({ length: need }, (_, i) => `<i class="${i < stars ? "" : "no"}">⭐</i>`).join("")}</p>`, wayTo(g),
+    need - stars === 1 ? tr("One more mission, and it is for your town!", "¡Una misión más y es para tu ciudad!") : tr(`Win ${need - stars} missions, and it is for your town!`, `¡Gana ${need - stars} misiones y es para tu ciudad!`));
+}
+function openLocked(s) {
+  const M = MISSIONS.find((o) => o.id === WON_BY[SHAPES[s] && SHAPES[s].sized ? "size" : s]), g = groupOf(M), next = wayTo(g), before = g.missions.indexOf(M), here = groupOf(next) === g;
+  lockedPanel(s, "🔒", `<h3>${tr(...g.name)}</h3><p class="stars">${g.missions.slice(0, before + 1).map((o) => `<i class="${save.missions.done.includes(o.id) ? "" : "no"}">⭐</i>`).join("")}</p>`, next,
+    next === M ? tr("Win this mission, and it is for your towns!", "¡Gana esta misión y es para tus ciudades!") : here ? tr("First win the missions before it!", "¡Primero gana las misiones de antes!") : tr("Win other missions first. Then this one opens!", "Primero gana otras misiones. ¡Luego se abre esta!"));
+}
+function lockedPanel(s, sign, stars, next, words) {
+  panel(`<h2>${sign} ${giftName(s)}</h2><div id="prize">${giftPicture(s)}<div>${stars}<button id="win-it">${tr("Play and win it!", "¡Juega y gánalo!")} ▶</button></div></div>`);
   sharp();
-  on("win-it", () => { $("panel").hidden = true; openMission(next); });
-  say(need - stars === 1 ? tr("One more mission, and it is for your town!", "¡Una misión más y es para tu ciudad!") : tr(`Win ${need - stars} missions, and it is for your town!`, `¡Gana ${need - stars} misiones y es para tu ciudad!`));
+  if (next === undefined) $("win-it").remove(); else on("win-it", () => { $("panel").hidden = true; if (townNow >= 0 && townNow < TOWNS) { takePicture(); store(); } openMission(next); });
+  say(words);
   sound(520, 780, 0.2, 0.1, "triangle");
 }
+const wishPiece = (need) => (need === "road" ? "road" : NEEDS[need].find((s) => !lockedBy(s)) || WISHES[need][0]);
 let places = { list: [], street: new Map(), squares: new Map() }, demoCities = [], lookedAt = null;
 const cities = () => (mission ? (mission.cities ||= []) : townNow >= 0 ? save.towns[townNow].cities : demoCities);
 
@@ -8384,30 +8512,29 @@ function lookForNews() {
   if (!news.length && !fresh.length) return;
   save.album.push(...fresh);
   for (const id of fresh) if (!news.some((x) => x.id === id) && STICKERS.find((s) => s.id === id).here) news.push({ id });
-  tellNews(news.slice(-3).map((x) => ({ ...x, isNew: fresh.includes(x.id) })), fresh);
+  tellNews(news.slice(-3));
   store(); labels(); showPieces(); trayLabels();
 }
 const sharp = () => { if (resizeSoon) { resizeSoon = false; resize(); draw(); } };
 const stickerPicture = (s) => s.pictures.map((p) => `<img alt="" src="${pieceUrl(p)}">`).join("");
 let telling = [], newsEnd = 0;
-function tellNews(list, fresh) { telling.push(...list); if (!newsEnd) nextNews(fresh); }
-function nextNews(fresh = []) {
+function tellNews(list) { telling.push(...list); if (!newsEnd) nextNews(); }
+function nextNews() {
   const one = telling.shift(), box = $("news");
   clearTimeout(newsEnd); newsEnd = 0;
   box.hidden = !one;
   if (!one) return;
-  const s = STICKERS.find((k) => k.id === one.id), step = STEPS.find((k) => k.id === one.id), gifts = step && one.isNew ? STEPS.slice(0, STEPS.indexOf(step) + 1).filter((k) => fresh.includes(k.id)).flatMap((k) => k.gifts) : [];
+  const s = STICKERS.find((k) => k.id === one.id), step = STEPS.find((k) => k.id === one.id);
   const words = step ? tr(`${one.name} is ${STEP_NAMES[one.id][0]} now!`, `¡${one.name} ya es ${STEP_NAMES[one.id][0]}!`) : tr(`A new sticker: ${s.name[0]}!`, `¡Pegatina nueva: ${s.name[1]}!`);
-  box.innerHTML = `<button id="news-sticker" class="sticker got">${stickerPicture(s)}</button><b>${words}</b>${gifts.length ? `<i>🎁</i>${gifts.map((g) => `<button class="gift" data-gift="${g}" aria-label="${tr(SHAPES[g].name, SPANISH_NAMES[g])}"><img alt="" src="${pieceUrl(g)}"></button>`).join("")}` : ""}`;
+  box.innerHTML = `<button id="news-sticker" class="sticker got">${stickerPicture(s)}</button><b>${words}</b>`;
   sharp();
   on("news-sticker", () => { nextNews(); openAlbum(one.id); });
-  box.querySelectorAll("[data-gift]").forEach((el) => el.addEventListener("click", () => { nextNews(); suggest(el.dataset.gift, one.n || places.list[0]); }));
-  say(words + (gifts.length ? tr(" You have new things to build!", " ¡Tienes cosas nuevas para construir!") : ""));
+  say(words);
   [0, 4, 7, 12, 16].forEach((k, i) => sound(noteAt(k), noteAt(k), 0.32, 0.12, "triangle", i * 0.12));
   const at = one.n && one.n.city && one.n.city.at ? new V(one.n.city.at[0] - WIDE / 2, 4, one.n.city.at[1] - DEEP / 2) : new V(goal.x, 4, goal.z);
   for (let i = 0; i < 4; i++) setTimeout(() => burst(at.clone().add(new V((i - 1.5) * 4, i % 2, 0)), 30, PARTY, 7, 0.32), i * 240);
   bipsCheer(null);
-  newsEnd = setTimeout(nextNews, gifts.length ? 13000 : 8000);
+  newsEnd = setTimeout(nextNews, 8000);
 }
 
 function openAlbum(show) {
@@ -8438,13 +8565,19 @@ function cityWords(n) {
   return tr(`What does ${name} need? Look at the pictures!`, `¿Qué necesita ${name}? ¡Mira los dibujos!`);
 }
 function showCity() {
+  const next = openNow(save.missions.done)[0];
+  if (next && (lockedBy("road") || lockedBy("house"))) {
+    $("city").innerHTML = `<p><b>${tr("Win new things!", "¡Gana cosas nuevas!")}</b>${tr("Play a mission:", "Juega una misión:")}</p><button id="to-mission" aria-label="${tr("Play a mission", "Jugar una misión")}">🎁 ${giftPictures(WINS[next.id], 3)}</button>`;
+    sharp(); on("to-mission", () => sayLocked(WINS[next.id][0]));
+    return;
+  }
   const n = cityNow(), step = STEPS[n ? n.step : 0], has = n ? n.has : {}, name = n && n.step ? tr(...NAMES[n.city.n]) : "";
-  const needs = step ? Object.entries(step.needs).map(([k, many]) => [k, WISHES[k][0], Math.min(many, has[k] || 0), many]) : [];
+  const needs = step ? Object.entries(step.needs).map(([k, many]) => [k, wishPiece(k), Math.min(many, has[k] || 0), many]) : [];
   if (!name) needs.unshift(["road", "road", n ? 1 : 0, 1]);
   $("city").innerHTML = `<p><b>${name ? `${name} ${"⭐".repeat(n.step)}` : tr("A new village", "Un pueblo nuevo")}</b>${step ? (name ? tr(`To be ${STEP_NAMES[step.id][0]}:`, `Para ser ${STEP_NAMES[step.id][0]}:`) : "") : tr("It has everything!", "¡Lo tiene todo!")}</p>` +
-    (step ? needs.map(([k, s, now, many]) => `<button data-need="${k}" class="${now >= many ? "good" : ""}" aria-label="${tr(SHAPES[s].name, SPANISH_NAMES[s])}"><img alt="" src="${pieceUrl(s)}">${now >= many ? "✓" : `${now}/${many}`}</button>`).join("") : "<i>🏆</i>");
+    (step ? needs.map(([k, s, now, many]) => `<button data-need="${k}" class="${now >= many ? "good" : lockedBy(s) ? "shut" : ""}" aria-label="${tr(SHAPES[s].name, SPANISH_NAMES[s])}"><img alt="" src="${pieceUrl(s)}">${now >= many ? "✓" : `${now}/${many}`}</button>`).join("") : "<i>🏆</i>");
   sharp();
-  $("city").querySelectorAll("[data-need]").forEach((el) => el.addEventListener("click", () => suggest(WISHES[el.dataset.need][0], n)));
+  $("city").querySelectorAll("[data-need]").forEach((el) => el.addEventListener("click", () => suggest(wishPiece(el.dataset.need), n)));
 }
 function tellCity(n) {
   shownCity = n.city || null;
@@ -8478,7 +8611,7 @@ function placeWish(now) {
   if (!wished && now > wishTimer) {
     wishTimer = now + 1500;
     const w = nextWish();
-    if (w) { wished = { ...w, had: w.n ? w.n.has[w.need] : 0 }; bubble.innerHTML = `<img alt="" src="${pieceUrl(WISHES[w.need][0])}">`; bubble.setAttribute("aria-label", WISHES[w.need][1]); sharp(); }
+    if (w) { wished = { ...w, had: w.n ? w.n.has[w.need] : 0 }; bubble.innerHTML = `<img alt="" src="${pieceUrl(wishPiece(w.need))}">`; bubble.setAttribute("aria-label", WISHES[w.need][1]); sharp(); }
   }
   if (!wished) { bubble.hidden = true; return; }
   const p = middle(wished.home); p.y = wished.home.y * HALF + SHAPES[wished.home.s].h * HALF + 0.3;
@@ -8489,13 +8622,14 @@ function placeWish(now) {
 bubble.addEventListener("click", () => {
   if (!wished) return;
   const { need, home } = wished;
+  if (lockedBy(wishPiece(need))) { giggle(); sayLocked(wishPiece(need)); return; }
   say(WISHES[need][1]); giggle();
   const n = places.list.find((k) => k.homes.includes(home)), el = () => $("city").querySelector(`[data-need="${need}"]`);
   if (n && modeNow() === "look") {
     shownCity = n.city || null; showCity();
     if (el()) { el().classList.add("jump"); return; }
   }
-  suggest(WISHES[need][0], places.list.find((n) => n.homes.includes(home)), home);
+  suggest(wishPiece(need), places.list.find((n) => n.homes.includes(home)), home);
 });
 function suggest(s, n, home) {
   if (lockedBy(s)) { sayLocked(s); return; }
@@ -8550,26 +8684,28 @@ function faceStreet(s, x, z) {
   if (!best) return null;
   return Math.abs(best[0]) > Math.abs(best[1]) ? (best[0] > 0 ? 3 : 1) : best[1] > 0 ? 0 : 2;
 }
-const sayLocked = (s) => { if (lockedBy(s) === "prize") { openPrize(s); return; } say({ village: tr("First make a village! Three homes on one street.", "¡Primero haz un pueblo! Tres casas en una calle."), town: tr("First make a town! Listen to the Bips.", "¡Primero haz una villa! Escucha a los Bips."), city: tr("First make a city! Listen to the Bips.", "¡Primero haz una ciudad! Escucha a los Bips.") }[lockedBy(s)]); sound(240, 180, 0.15, 0.12, "triangle"); };
+const sayLocked = (s) => { if (lockedBy(s) === "prize") openPrize(s); else openLocked(s); };
 
 const signSpotNow = () => { const s = signs.find((k) => k.visible); return s ? s.position.clone().setY(s.position.y + s.userData.board.position.y) : null; };
 const tab = (id) => { if (modeNow() !== "build" || page !== id) $("tabs").querySelector(`[data-page="${id}"]`).click(); shelf[id] = 0; turnedPage = true; showPieces(); trayLabels(); };
 const LESSONS = [
+  { id: "missions", icon: "🏆", name: ["Missions", "Misiones"], at: () => (modeNow() === "look" ? $("to-mission") : $("pieces").querySelector(".locked")), when: () => true, line: ["This has a lock. Win a mission to get it!", "Esto tiene un candado. ¡Gana una misión para conseguirlo!"], more: ["Win missions to get new things!", "¡Gana misiones para conseguir cosas nuevas!"] },
+  { id: "life", icon: "▶️", name: ["Bring it to life", "Dar vida"], at: () => $("life"), when: () => !alive && (roadList.length > 3 || rides.size > 0), line: ["Press here! Bring it to life!", "¡Pulsa aquí! ¡Dale vida!"], more: ["First build a road or a ride!", "¡Primero haz una carretera o una atracción!"] },
   { id: "stop", icon: "✋", name: ["Stop and look", "Parar y mirar"], at: () => $("stop"), when: () => modeNow() === "build" && town.blocks.length > 5, go: () => { if (modeNow() === "look") $("go-build").click(); }, line: ["Press Stop. Then tap things to play with them!", "Pulsa Parar. ¡Luego toca las cosas para jugar!"] },
-  { id: "wish", icon: "💭", name: ["Wishes", "Deseos"], at: () => bubble, when: () => true, line: ["A Bip has a wish! Tap the bubble.", "¡Un Bip tiene un deseo! Toca la burbuja."], more: ["Put homes next to a road. Then the Bips have wishes!", "Pon casas junto a una carretera. ¡Los Bips tendrán deseos!"] },
-  { id: "sign", icon: "🏘️", name: ["Village sign", "Cartel del pueblo"], at: signSpotNow, when: () => true, line: ["Tap the sign. Then look here below: what is missing?", "Toca el cartel. Luego mira aquí abajo: ¿qué falta?"], more: ["Put 3 homes on one street. Then you have a village!", "Pon 3 casas en una calle. ¡Y tendrás un pueblo!"] },
+  { id: "wish", needs: "house", icon: "💭", name: ["Wishes", "Deseos"], at: () => bubble, when: () => true, line: ["A Bip has a wish! Tap the bubble.", "¡Un Bip tiene un deseo! Toca la burbuja."], more: ["Put homes next to a road. Then the Bips have wishes!", "Pon casas junto a una carretera. ¡Los Bips tendrán deseos!"] },
+  { id: "sign", needs: "house", icon: "🏘️", name: ["Village sign", "Cartel del pueblo"], at: signSpotNow, when: () => true, line: ["Tap the sign. Then look here below: what is missing?", "Toca el cartel. Luego mira aquí abajo: ¿qué falta?"], more: ["Put 3 homes on one street. Then you have a village!", "Pon 3 casas en una calle. ¡Y tendrás un pueblo!"] },
   { id: "album", icon: "📖", name: ["Stickers", "Pegatinas"], at: () => $("album"), when: () => true, line: ["Your stickers are in this book!", "¡Tus pegatinas están en este libro!"], more: ["Make a village, a camp or a forest to get a sticker!", "¡Haz un pueblo, un campamento o un bosque y tendrás una pegatina!"] },
-  { id: "hills", icon: HILLS_ICON, name: ["Hills and lakes", "Montañas y lagos"], at: () => $("go-hills"), when: () => town.blocks.length > 5, go: () => lookOnly(true), line: ["Make hills and lakes with your finger!", "¡Haz montañas y lagos con el dedo!"] },
-  { id: "draw", icon: $("go-draw").querySelector("svg").outerHTML, name: ["Draw", "Dibujar"], at: () => $("go-draw"), when: () => town.blocks.filter((b) => SHAPES[b.s].ports).length > 3, go: () => lookOnly(true), line: ["Draw a road with your finger!", "¡Dibuja una carretera con el dedo!"] },
+  { id: "hills", needs: "hills", icon: HILLS_ICON, name: ["Hills and lakes", "Montañas y lagos"], at: () => $("go-hills"), when: () => town.blocks.length > 5, go: () => lookOnly(true), line: ["Make hills and lakes with your finger!", "¡Haz montañas y lagos con el dedo!"] },
+  { id: "draw", needs: "draw", icon: $("go-draw").querySelector("svg").outerHTML, name: ["Draw", "Dibujar"], at: () => $("go-draw"), when: () => town.blocks.filter((b) => SHAPES[b.s].ports).length > 3, go: () => lookOnly(true), line: ["Draw a road with your finger!", "¡Dibuja una carretera con el dedo!"] },
   { id: "move", icon: "🏝️", name: ["Move the map", "Mover el mapa"], at: () => $("pad"), when: () => town.blocks.length > 9, line: ["These arrows move the map.", "Estas flechas mueven el mapa."] },
   { id: "pick", icon: $("pick").querySelector("svg").outerHTML, name: ["Change", "Cambiar"], at: () => $("pick"), when: () => town.blocks.length > 8, go: () => lookOnly(true), line: ["Tap here. Then you can move or copy a thing!", "Toca aquí. ¡Así puedes mover o copiar una cosa!"], more: ["First build something!", "¡Primero construye algo!"] },
-  { id: "size", icon: "📏", name: ["Any size", "Cualquier tamaño"], at: () => $("any-size"), when: () => page === "blocks" && town.blocks.length > 22, go: () => tab("blocks"), line: ["Make a big block or a small one here!", "¡Haz aquí un bloque grande o pequeño!"] },
+  { id: "size", needs: "size", icon: "📏", name: ["Any size", "Cualquier tamaño"], at: () => $("any-size"), when: () => page === "blocks" && town.blocks.length > 22, go: () => tab("blocks"), line: ["Make a big block or a small one here!", "¡Haz aquí un bloque grande o pequeño!"] },
   { id: "sun", icon: "☀️", name: ["Day and night", "Día y noche"], at: () => $("sun"), when: () => town.blocks.length > 30, line: ["Tap the sun. Good night!", "Toca el sol. ¡Buenas noches!"] },
   { id: "prizes", icon: "🎁", name: ["Prizes", "Premios"], at: () => $("tabs").querySelector('[data-page="prizes"]'), when: () => modeNow() === "build" && town.blocks.length > 24, go: () => tab("blocks"), line: ["Win missions, and get a giant robot!", "¡Gana misiones y consigue un robot gigante!"] },
   { id: "weather", icon: "🌦️", name: ["Weather", "El tiempo"], at: () => $("weather"), when: () => town.blocks.length > 16, line: ["Do you want rain or snow? Tap here!", "¿Quieres lluvia o nieve? ¡Toca aquí!"] },
   { id: "grow", icon: $("grow").querySelector("svg").outerHTML.replace("<svg", '<svg viewBox="0 0 26 26"'), name: ["More land", "Más tierra"], at: () => $("grow"), when: () => town.blocks.length > 80, line: ["Do you need more room? Tap here!", "¿Necesitas más sitio? ¡Toca aquí!"] },
-  { id: "boom", icon: "🌋", name: ["Volcano", "Volcán"], at: () => $("go-boom"), when: () => true, go: () => lookOnly(true), line: ["Press here and the volcano wakes up!", "¡Pulsa aquí y el volcán se despierta!"], more: ["Put a volcano in your town. It is next to the trees!", "Pon un volcán en tu ciudad. ¡Está junto a los árboles!"] },
-  { id: "gate", icon: "🔀", name: ["Lava gate", "Compuerta de lava"], at: () => { const b = town.blocks.find((o) => SHAPES[o.s].turns); return b ? middle(b).setY(b.y * HALF + 1.4) : null; }, when: () => modeNow() === "look", go: () => lookOnly(true), line: ["Tap the gate. The lava goes the other way!", "Toca la compuerta. ¡La lava va por el otro lado!"], more: ["Put a lava gate after your volcano!", "¡Pon una compuerta de lava después de tu volcán!"] },
+  { id: "boom", needs: "volcano", icon: "🌋", name: ["Volcano", "Volcán"], at: () => $("go-boom"), when: () => true, go: () => lookOnly(true), line: ["Press here and the volcano wakes up!", "¡Pulsa aquí y el volcán se despierta!"], more: ["Put a volcano in your town. It is next to the trees!", "Pon un volcán en tu ciudad. ¡Está junto a los árboles!"] },
+  { id: "gate", needs: "lavagate", icon: "🔀", name: ["Lava gate", "Compuerta de lava"], at: () => { const b = town.blocks.find((o) => SHAPES[o.s].turns); return b ? middle(b).setY(b.y * HALF + 1.4) : null; }, when: () => modeNow() === "look", go: () => lookOnly(true), line: ["Tap the gate. The lava goes the other way!", "Toca la compuerta. ¡La lava va por el otro lado!"], more: ["Put a lava gate after your volcano!", "¡Pon una compuerta de lava después de tu volcán!"] },
   { id: "undo", icon: $("undo").querySelector("svg").outerHTML.replace("<svg", '<svg viewBox="0 0 28 28"'), name: ["Undo", "Deshacer"], at: () => $("undo"), when: () => false, line: ["This brings everything back!", "¡Esto lo arregla todo!"], more: ["First build something!", "¡Primero construye algo!"] },
 ];
 let lesson = null, nextLesson = 0;
@@ -8585,7 +8721,7 @@ function endLesson() {
 function lessonHand() {
   const hand = $("hand"), now = performance.now();
   if (!lesson && now > nextLesson && now - quietSince > 2500 && now > voiceUntil && $("panel").hidden && !falling && !town.loose.length && $("news").hidden && !carry && tool !== "land") {
-    const l = LESSONS.find((k) => !save.lessons.includes(k.id) && k.when() && lessonPlace(k));
+    const l = LESSONS.find((k) => !save.lessons.includes(k.id) && (!k.needs || isOpen(k.needs)) && k.when() && lessonPlace(k));
     if (l) startLesson(l);
   }
   const at = lesson && now < lesson.until && $("panel").hidden && $("news").hidden && !falling ? lessonPlace(lesson) : null;
@@ -8597,7 +8733,7 @@ function lessonHand() {
 }
 function openLessons() {
   setGhost(null); endLesson();
-  panel(`<h2>❓ ${tr("What do you want to see?", "¿Qué quieres ver?")}</h2><div id="lesson-list">${LESSONS.map((l) => `<button data-lesson="${l.id}"><i>${/^</.test(l.icon) ? l.icon : `<span>${l.icon}</span>`}</i>${tr(...l.name)}</button>`).join("")}</div>`);
+  panel(`<h2>❓ ${tr("What do you want to see?", "¿Qué quieres ver?")}</h2><div id="lesson-list">${LESSONS.filter((l) => !l.needs || isOpen(l.needs)).map((l) => `<button data-lesson="${l.id}"><i>${/^</.test(l.icon) ? l.icon : `<span>${l.icon}</span>`}</i>${tr(...l.name)}</button>`).join("")}</div>`);
   $("panel").classList.add("wide");
   say(tr("What do you want to see?", "¿Qué quieres ver?"));
   $("lesson-list").querySelectorAll("button").forEach((el) => el.addEventListener("click", () => {
@@ -8617,15 +8753,9 @@ document.addEventListener("pointerdown", (e) => {
 let quietSince = 0, spoken = -1;
 for (const type of ["pointerdown", "pointermove", "keydown"]) document.addEventListener(type, () => { quietSince = performance.now(); }, true);
 function nextStep() {
-  const roads = roadList.length, blocks = town.blocks.length - roads;
+  const blocks = town.blocks.length;
   if (falling || town.loose.length) return { step: save.step, at: $("undo") };
-  if (page === "fun" && save.step >= 5 || town.blocks.some((b) => ready(b.s))) return { step: LEARNED };
-  if (save.step >= 5 || (alive && roads)) return { step: 5, at: $("tabs").querySelector('[data-page="fun"]'), line: tr("Look, new things! Let's make a ride!", "¡Mira, cosas nuevas! ¡Vamos a poner una atracción!") };
-  if (roads >= 4) return { step: 4, at: $("life"), line: tr("Press here! Bring it to life!", "¡Pulsa aquí! ¡Dale vida!") };
-  if (blocks >= 3 || roads) {
-    if (page !== "roads") return { step: 3, at: $("tabs").querySelector('[data-page="roads"]'), line: roads ? "" : tr("Now let's make a road!", "¡Ahora vamos a hacer una carretera!") };
-    return { step: 3, at: ghost ? $("put") : $("pieces").firstChild, line: roads ? "" : tr("Press the green button!", "¡Pulsa el botón verde!") };
-  }
+  if (blocks >= 3) return missionsDone() ? { step: LEARNED } : { step: 3, at: $("pieces").querySelector(".locked") || $("to-mission"), line: tr("Win a mission and get new things!", "¡Gana una misión y tendrás cosas nuevas!") };
   if (blocks) return { step: 2, at: ghost ? $("put") : null, line: blocks === 1 ? tr("Can you make it taller?", "¿Puedes hacerlo más alto?") : "" };
   return ghost ? { step: 1, at: $("put"), line: tr("Press the green button!", "¡Pulsa el botón verde!") } : { step: 0, at: "grass", line: tr("Tap the grass!", "¡Toca la hierba!") };
 }
@@ -8635,7 +8765,7 @@ setInterval(() => {
   if (townNow >= 0 && save.step >= LEARNED && !testing) { lessonHand(); return; }
   if (townNow < 0 || testing || !$("panel").hidden) { hand.hidden = true; return; }
   const next = nextStep(), { step, line } = next, quiet = performance.now() - quietSince;
-  if (step > save.step) { save.step = step; store(); trayLabels(); if (step === 5) { giggle(); burst(new V(goal.x, 3, goal.z), 40, PARTY, 7, 0.3); } }
+  if (step > save.step) { save.step = step; store(); trayLabels(); labels(); if (step === LEARNED) { giggle(); burst(new V(goal.x, 3, goal.z), 40, PARTY, 7, 0.3); } }
   let at = next.at;
   if (at && at !== "grass" && !at.getClientRects().length && !$("mode").contains(at)) at = modeNow() === "look" ? $("go-build") : modeNow() === "build" ? null : $("stop");
   if (step >= LEARNED || !at || at.disabled) { hand.hidden = true; return; }
@@ -8674,8 +8804,55 @@ function takePicture() {
   resize(); draw();
   store();
 }
+const COPIES = "plonk-town-before-missions";
+const shutIn = (t) => [...t.blocks, ...t.loose].map((n) => SHAPE_IDS[n[0]]).filter((s) => !staysHere(s));
+function copiesNow() { try { const list = JSON.parse(localStorage.getItem(COPIES) || "[]"); return Array.isArray(list) ? list.filter((c) => c && c.data && whole(c.town, TOWNS)) : []; } catch (e) { return []; } }
+function keepCopy(i) {
+  const { blocks, loose, grown, land, cities, pic } = save.towns[i], list = copiesNow(), data = { blocks, loose, grown, land, cities, pic };
+  if (list.some((c) => c.town === i && JSON.stringify([c.data.blocks, c.data.loose, c.data.land]) === JSON.stringify([blocks, loose, land]))) return true;
+  const text = JSON.stringify([...list, { town: i, day: new Date().toISOString().slice(0, 10), wide: save.wide, deep: save.deep, data }]);
+  try { localStorage.setItem(COPIES, text); return localStorage.getItem(COPIES) === text; } catch (e) { return false; }
+}
+function askBreak(i, shut) {
+  if (townNow >= 0) home();
+  const many = new Map(); for (const s of shut) many.set(s, (many.get(s) || 0) + 1);
+  const kinds = [...many].sort((a, b) => b[1] - a[1]), most = 14;
+  panel(`<div class="ask"><h2>🔒 ${tr("Some things are still locked!", "¡Hay cosas bloqueadas!")}</h2><p>${tr("They will break when you open this town.<br>Win missions first to keep them!", "Se romperán al abrir esta ciudad.<br>¡Gana misiones antes para no perderlas!")}</p>
+    <div id="shut">${kinds.slice(0, most).map(([s, n]) => `<span><img alt="${tr(SHAPES[s].name, SPANISH_NAMES[s])}" src="${pieceUrl(s)}">${n}</span>`).join("")}${kinds.length > most ? `<span>+${kinds.length - most}</span>` : ""}</div>
+    <button class="main" id="first-missions">🏆 ${tr("Play missions", "Jugar misiones")}</button><button id="break">💥 ${tr("Open and break them", "Abrir y romperlas")}</button><p id="break-note" role="status"></p></div>`);
+  $("panel").classList.add("wide"); sharp();
+  say(tr("Some things are still locked. They will break! Win missions to unlock them.", "Hay cosas bloqueadas. ¡Se van a romper! Gana misiones para desbloquearlas."));
+  on("first-missions", () => { $("panel").hidden = true; missionScreen(); });
+  on("break", () => {
+    if (!keepCopy(i)) { $("break-note").textContent = tr("There is no room to keep a copy, so nothing was broken. Grown-ups can save a backup file and erase a town.", "No hay sitio para guardar una copia, así que no se ha roto nada. Una persona mayor puede guardar una copia en un archivo y borrar una ciudad."); return; }
+    breakTown(i);
+  });
+}
+function breakTown(i) {
+  const t = save.towns[i], stays = (n) => staysHere(SHAPE_IDS[n[0]]), gone = t.blocks.filter((n) => !stays(n));
+  save.towns[i] = { ...t, blocks: t.blocks.filter(stays), loose: t.loose.filter(stays), before: null, past: [], next: [] };
+  store();
+  openTown(i);
+  const here = town;
+  setTimeout(() => {
+    if (townNow !== i) return;
+    for (let k = 0; k < Math.min(gone.length, 16); k++) burst(middle(unpackBlock(gone[Math.floor((k * gone.length) / 16) % gone.length])), 14, [...PARTY, "#ffffff"], 5, 0.3);
+    [0, 0.12, 0.26].forEach((d) => sound(170, 50, 0.3, 0.2, "triangle", d));
+    say(tr("Crash! Win missions to build them again.", "¡Cataplum! Gana misiones para volver a construirlas."));
+  }, 500);
+  const fall = () => { if (townNow !== i || town !== here) return; if (!physics) { setTimeout(fall, 300); return; } startFall(findFalling(town.blocks), false, new Set()); };
+  setTimeout(fall, 700);
+}
+function copyBack(c) {
+  const old = clean({ wide: c.wide, deep: c.deep, towns: [c.data] }).towns[0], was = save.towns[c.town];
+  save.towns[c.town] = { ...old, past: [{ o: old.blocks, i: was.blocks, l: was.loose, g: was.grown, h: was.land }], next: [] };
+  store();
+}
+
 let lastTown = 0;
 function openTown(i) {
+  const shut = i < TOWNS ? shutIn(save.towns[i]) : [];
+  if (shut.length) { askBreak(i, shut); return; }
   if (i < TOWNS) lastTown = i;
   const t = save.towns[i];
   leaveMission();
@@ -8721,12 +8898,15 @@ function home() {
   resize();
   refresh(); bipsArrive(true); setAlive(true, true);
   Object.assign(goal, HOME_VIEW, { far: 47, lift: 0.42, y: 2 }); Object.assign(view, goal);
+  const next = openNow(save.missions.done)[0];
   $("home").innerHTML = `<h1 aria-label="Plonk Town">${TITLE}</h1>
-    <div id="worlds">${save.towns.map((t, i) => `<button class="world" data-t="${i}"><span class="pic">${t.pic ? `<img alt="" src="${t.pic}">` : '<svg width="60" height="60" stroke-width="7"><path d="M30 8v44M8 30h44"/></svg>'}</span>${t.blocks.length || t.loose.length ? `${tr("Town", "Ciudad")} ${i + 1}` : tr("New town", "Ciudad nueva")}</button>`).join("")}</div>
+    <div id="start">${next ? `<button id="go-next" aria-label="${tr("Next mission", "Siguiente misión")}: ${tr(...next.say)}"><img alt="" src="${pieceUrl(next.icon)}"><b>▶ ${tr("Next mission", "Siguiente misión")}</b><span>🎁 ${giftPictures(WINS[next.id], 3)}</span></button>` : ""}
+    <div id="worlds">${save.towns.map((t, i) => `<button class="world" data-t="${i}"><span class="pic">${t.pic ? `<img alt="" src="${t.pic}">` : '<svg width="60" height="60" stroke-width="7"><path d="M30 8v44M8 30h44"/></svg>'}${shutIn(t).length ? "<em>🔒</em>" : ""}</span>${t.blocks.length || t.loose.length ? `${tr("Town", "Ciudad")} ${i + 1}` : tr("New town", "Ciudad nueva")}</button>`).join("")}</div></div>
     <button id="grown">${tr("Grown-ups", "Para mayores")}</button>
     <div id="languages"><button data-lang="en" lang="en" aria-pressed="${!spanish}">English</button><button data-lang="es" lang="es" aria-pressed="${spanish}">Español</button></div>`;
   $("worlds").insertAdjacentHTML("beforeend", `<button class="world" id="go-missions"><span class="pic best">🏆<small>⭐ ${missionsDone()}/${MISSIONS.length}</small></span>${tr("Missions", "Misiones")}</button>`);
-  on("go-missions", missionScreen);
+  on("go-missions", missionScreen); if (next) on("go-next", () => openMission(next));
+  sharp();
   $("home").querySelectorAll("[data-lang]").forEach((el) => el.addEventListener("click", () => {
     if ((el.dataset.lang === "es") === spanish) return;
     try { localStorage.setItem("games-language-v1", el.dataset.lang); } catch (e) {  }
@@ -8761,6 +8941,7 @@ const plural = (n) => tr(`${n} block`, `${n} bloque`) + (n === 1 ? "" : "s");
 const summary = (s) => s.towns.map((t, i) => `${tr("town", "ciudad")} ${i + 1}: ${plural(t.blocks.length + t.loose.length)}`).join(", ");
 function panel(html) { $("panel").classList.remove("wide"); $("panel").innerHTML = `<div>${html}</div>`; $("panel").hidden = false; }
 function grownUps() {
+  const copies = copiesNow();
   panel(`<h2>${tr("Grown-ups", "Para mayores")}</h2>
     <p>${tr(`The towns stay in this browser (${summary(save)}). Save a backup file to keep a copy.`, `Las ciudades se guardan en este navegador (${summary(save)}). Guarda una copia en un archivo para no perderlas.`)}</p>
     <p><button id="backup">${tr("💾 Save backup", "💾 Guardar copia")}</button><button id="load">${tr("📂 Load backup", "📂 Cargar copia")}</button><button id="version">${tr("Version", "Versión")} ${CHANGES[0][0]} · ${tr("What's new", "Novedades")}</button><input type="file" id="file" accept=".json" hidden></p>
@@ -8770,6 +8951,7 @@ function grownUps() {
     <p>${tr("Mouse and keys: click to choose a place, arrow keys to move the piece, R to turn, Enter to put it there, Ctrl+Z to undo. To move the map, drag with the right button or press W, A, S, D. With two fingers it moves too.", "Ratón y teclado: clic para elegir el sitio, flechas para mover la pieza, R para girar, Intro para ponerlo, Ctrl+Z para deshacer. Para mover el mapa, arrastra con el botón derecho o pulsa W, A, S, D. También se mueve con dos dedos.")}</p>
     <p>${tr("Start again:", "Empezar de nuevo:")} ${save.towns.map((t, i) => `<button data-erase="${i}">${tr("Erase town", "Borrar ciudad")} ${i + 1}</button>`).join("")}</p>
     <p>${tr("Missions done:", "Misiones hechas:")} ${missionsDone()} <button id="no-missions">${tr("Erase the missions", "Borrar las misiones")}</button></p>
+    ${copies.length ? `<p>${tr("Towns before their locked things broke:", "Ciudades antes de romperse lo bloqueado:")} ${copies.map((c, k) => `<button data-copy="${k}">${tr("Bring back town", "Recuperar ciudad")} ${c.town + 1} (${String(c.day).replace(/[^\d-]/g, "")}, ${plural((c.data.blocks || []).length)})</button>`).join("")}<br>${tr("What is still locked breaks again when the town is opened.", "Lo que siga bloqueado se rompe otra vez al abrir la ciudad.")}</p>` : ""}
     <p>${tr("Is it slow?", "¿Va lento?")} <button id="speed">${tr("⏱️ Speed test", "⏱️ Prueba de velocidad")}</button> ${tr("It takes about a minute and doesn't change the towns.", "Tarda un minuto más o menos y no cambia las ciudades.")}</p>
     <p id="sound-note"></p>
     <button class="main" id="close">${tr("🏠 Back", "🏠 Volver")}</button>`);
@@ -8784,8 +8966,12 @@ function grownUps() {
     save.towns[i] = { ...emptyTown(), past: [{ o: [], i: was.blocks, l: was.loose, g: was.grown }, ...was.past].slice(0, MOST_STEPS) };
     store(); grownUps();
   }));
+  $("panel").querySelectorAll("[data-copy]").forEach((el) => el.addEventListener("click", () => {
+    if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = tr("Click again: it takes the place of the town that is there now", "Pulsa otra vez: ocupa el sitio de la ciudad de ahora"); return; }
+    copyBack(copies[Number(el.dataset.copy)]); grownUps();
+  }));
   $("no-missions").addEventListener("click", (e) => {
-    if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = tr("Click again to erase", "Pulsa otra vez para borrar"); return; }
+    if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = tr("Click again: everything is locked again, and those things in the towns will break", "Pulsa otra vez: todo se bloquea de nuevo y esas cosas se romperán en las ciudades"); return; }
     save.missions = { done: [], now: null }; countHats(); store(); grownUps();
   });
   setTimeout(() => {
