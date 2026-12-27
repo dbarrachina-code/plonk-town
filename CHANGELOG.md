@@ -2,6 +2,7 @@
 
 The newest version comes first. This file is made from the game, so don't edit it by hand.
 
+- **11.3** (2026-12-27): The game opens in Spanish when the browser is in Spanish, and in English when it is in any other language. A language chosen on the first screen is remembered.
 - **11.2** (2026-12-27): An About button under Grown-ups: who made the game, and how it may be used.
 - **11.1** (2026-12-27): The Install button is there too when the game is opened from inside another installed game.
 - **11.0** (2026-12-27): Missions unlock the game. It starts with four blocks, and each mission gives new things for the towns. Missions open one after another, and there is a new group with castles and dragons. In an old town, things that are still locked break when it is opened. The game warns first and keeps a copy under Grown-ups.

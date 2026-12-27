@@ -278,12 +278,13 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 
-let spanish = new URLSearchParams(location.search).get("lang") === "es";
+let spanish = /^es\b/i.test(new URLSearchParams(location.search).get("lang") || navigator.language);
 try { const chosen = localStorage.getItem("games-language-v1"); if (chosen) spanish = chosen === "es"; } catch (e) {  }
 const tr = (en, es) => (spanish ? es : en);
 document.documentElement.lang = tr("en", "es");
 
 const CHANGES = [
+  ["11.3", "2026-12-27", tr("The game opens in Spanish when the browser is in Spanish, and in English when it is in any other language. A language chosen on the first screen is remembered.", "El juego se abre en español si el navegador está en español, y en inglés si está en cualquier otro idioma. El idioma elegido en la primera pantalla se recuerda.")],
   ["11.2", "2026-12-27", tr("An About button under Grown-ups: who made the game, and how it may be used.", "Un botón «Acerca de» en Para mayores: quién hizo el juego y cómo se puede usar.")],
   ["11.1", "2026-12-27", tr("The Install button is there too when the game is opened from inside another installed game.", "El botón Instalar aparece también cuando el juego se abre desde dentro de otro juego instalado.")],
   ["11.0", "2026-12-27", tr("Missions unlock the game. It starts with four blocks, and each mission gives new things for the towns. Missions open one after another, and there is a new group with castles and dragons. In an old town, things that are still locked break when it is opened. The game warns first and keeps a copy under Grown-ups.", "Las misiones desbloquean el juego. Se empieza con cuatro bloques y cada misión da cosas nuevas para las ciudades. Las misiones se abren una tras otra y hay un grupo nuevo de castillos y dragones. En una ciudad antigua, lo que sigue bloqueado se rompe al abrirla. El juego avisa antes y guarda una copia en Para mayores.")],
@@ -8910,8 +8911,8 @@ function home() {
   on("go-missions", missionScreen); if (next) on("go-next", () => openMission(next));
   sharp();
   $("home").querySelectorAll("[data-lang]").forEach((el) => el.addEventListener("click", () => {
-    if ((el.dataset.lang === "es") === spanish) return;
     try { localStorage.setItem("games-language-v1", el.dataset.lang); } catch (e) {  }
+    if ((el.dataset.lang === "es") === spanish) return;
     location.replace(`${location.pathname}?lang=${el.dataset.lang}`);
   }));
   $("home").querySelectorAll("[data-t]").forEach((el) => el.addEventListener("click", () => openTown(Number(el.dataset.t))));
