@@ -284,6 +284,7 @@ const tr = (en, es) => (spanish ? es : en);
 document.documentElement.lang = tr("en", "es");
 
 const CHANGES = [
+  ["11.2", "2026-12-27", tr("An About button under Grown-ups: who made the game, and how it may be used.", "Un botón «Acerca de» en Para mayores: quién hizo el juego y cómo se puede usar.")],
   ["11.1", "2026-12-27", tr("The Install button is there too when the game is opened from inside another installed game.", "El botón Instalar aparece también cuando el juego se abre desde dentro de otro juego instalado.")],
   ["11.0", "2026-12-27", tr("Missions unlock the game. It starts with four blocks, and each mission gives new things for the towns. Missions open one after another, and there is a new group with castles and dragons. In an old town, things that are still locked break when it is opened. The game warns first and keeps a copy under Grown-ups.", "Las misiones desbloquean el juego. Se empieza con cuatro bloques y cada misión da cosas nuevas para las ciudades. Las misiones se abren una tras otra y hay un grupo nuevo de castillos y dragones. En una ciudad antigua, lo que sigue bloqueado se rompe al abrirla. El juego avisa antes y guarda una copia en Para mayores.")],
   ["10.1", "2026-12-27", tr("Plonk Town has its own page now, which can be installed with its own icon. English or Spanish is chosen on the first screen.", "Plonk Town ya tiene su propia página, que se puede instalar con su propio icono. El idioma, inglés o español, se elige en la primera pantalla.")],
@@ -7645,7 +7646,7 @@ on("again", () => {
 document.getElementById("go-back").setAttribute("aria-label", tr("Back", "Atrás"));
 on("go-back", () => {
   if (testing) return;
-  if (!$("panel").hidden && $("panel").querySelector(".changes")) return grownUps();
+  if (!$("panel").hidden && $("panel").querySelector(".changes, #notice")) return grownUps();
   if (mission || showingMissions) { if (!$("panel").hidden) $("panel").hidden = true; else if (mission) missionScreen(); else home(); return; }
   if (townNow < 0) return home();
   if (!$("panel").hidden) { $("panel").hidden = true; return; }
@@ -8945,7 +8946,7 @@ function grownUps() {
   const copies = copiesNow();
   panel(`<h2>${tr("Grown-ups", "Para mayores")}</h2>
     <p>${tr(`The towns stay in this browser (${summary(save)}). Save a backup file to keep a copy.`, `Las ciudades se guardan en este navegador (${summary(save)}). Guarda una copia en un archivo para no perderlas.`)}</p>
-    <p><button id="backup">${tr("💾 Save backup", "💾 Guardar copia")}</button><button id="load">${tr("📂 Load backup", "📂 Cargar copia")}</button><button id="version">${tr("Version", "Versión")} ${CHANGES[0][0]} · ${tr("What's new", "Novedades")}</button><input type="file" id="file" accept=".json" hidden></p>
+    <p><button id="backup">${tr("💾 Save backup", "💾 Guardar copia")}</button><button id="load">${tr("📂 Load backup", "📂 Cargar copia")}</button><button id="version">${tr("Version", "Versión")} ${CHANGES[0][0]} · ${tr("What's new", "Novedades")}</button><button id="about">${tr("About", "Acerca de")}</button><input type="file" id="file" accept=".json" hidden></p>
     <p id="backup-note" role="status"></p>
     <p>${tr(`Each town has room for ${MOST_BLOCKS} blocks (roads, trees and rides count too), and ${MOST_RIDES} of them can be rides, pools or houses. More land makes the island bigger, not these numbers.`, `En cada ciudad caben ${MOST_BLOCKS} bloques (carreteras, árboles y atracciones también cuentan), y ${MOST_RIDES} pueden ser atracciones, piscinas o casas. Con más tierra la isla crece, pero estos números no.`)}</p>
     <p>${tr("Placing a block:", "Poner un bloque:")} <button id="taps"></button></p>
@@ -8959,7 +8960,7 @@ function grownUps() {
   const label = () => { $("taps").textContent = save.oneTap ? tr("One tap puts it there", "Un toque lo pone") : tr("Tap, look, then press the green button", "Tocar, mirar y pulsar el botón verde"); };
   label();
   on("taps", () => { save.oneTap = !save.oneTap; store(); label(); });
-  on("close", home); on("version", whatsNew); on("speed", speedTest); on("backup", saveBackup); on("load", () => $("file").click());
+  on("close", home); on("version", whatsNew); on("about", about); on("speed", speedTest); on("backup", saveBackup); on("load", () => $("file").click());
   $("file").addEventListener("change", (e) => { loadBackup(e.target.files[0]); e.target.value = ""; });
   $("panel").querySelectorAll("[data-erase]").forEach((el) => el.addEventListener("click", () => {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = tr("Click again to erase", "Pulsa otra vez para borrar"); return; }
@@ -8984,6 +8985,14 @@ function grownUps() {
 function whatsNew() {
   const date = (day) => new Date(`${day}T12:00`).toLocaleDateString(tr("en-GB", "es-ES"), { day: "numeric", month: "long", year: "numeric" });
   panel(`<h2>${tr("What's new", "Novedades")}</h2><ul class="changes">${CHANGES.map(([number, day, text]) => `<li><b>${number}</b> · ${date(day)}<br>${text}</li>`).join("")}</ul><button class="main" id="close">${tr("Back", "Volver")}</button>`);
+  on("close", grownUps);
+}
+function about() {
+  panel(`<h2>${tr("About Plonk Town", "Acerca de Plonk Town")}</h2>
+    <p>${tr("Made by", "Hecho por")} <b>dbarrachina-code</b> · ${tr("Version", "Versión")} ${CHANGES[0][0]}</p>
+    <p id="notice">${tr("© 2026 dbarrachina-code. All rights reserved. Free to play, not for commercial use. Personal project, shared as is, with no warranty or support. It may change or disappear at any time.", "© 2026 dbarrachina-code. Todos los derechos reservados. Gratis para jugar, prohibido el uso comercial. Proyecto personal, se ofrece tal cual, sin garantía ni soporte. Puede cambiar o desaparecer en cualquier momento.")}</p>
+    <p>${tr("The 3D and physics code is made by others and keeps its own licences: three.js (MIT) and Rapier (Apache 2.0).", "El código de 3D y física es de otras personas y conserva sus propias licencias: three.js (MIT) y Rapier (Apache 2.0).")}</p>
+    <button class="main" id="close">${tr("Back", "Volver")}</button>`);
   on("close", grownUps);
 }
 function saveBackup() {

@@ -37,6 +37,12 @@ If a town from before version 11.0 has things that you haven't won yet, the game
 
 [CHANGELOG.md](CHANGELOG.md) says what changed in each version, and so does the game, under Grown-ups.
 
+## Notice
+
+© 2026 dbarrachina-code. All rights reserved. Free to play, not for commercial use. Personal project, shared as is, with no warranty or support. It may change or disappear at any time.
+
+© 2026 dbarrachina-code. Todos los derechos reservados. Gratis para jugar, prohibido el uso comercial. Proyecto personal, se ofrece tal cual, sin garantía ni soporte. Puede cambiar o desaparecer en cualquier momento.
+
 ## Credits
 
-Plonk Town uses [three.js](https://github.com/mrdoob/three.js) (MIT) and [Rapier](https://github.com/dimforge/rapier.js) (Apache 2.0). Their licences are in `lib/`.
+Plonk Town uses [three.js](https://github.com/mrdoob/three.js) (MIT) and [Rapier](https://github.com/dimforge/rapier.js) (Apache 2.0). They are made by others and keep their own licences, which are in `lib/`: the notice above is not about them.

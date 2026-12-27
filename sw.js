@@ -1,4 +1,4 @@
-const CACHE = "plonk-town-08c4017467", FILES = ["./", "icon-192.png", "icon-512.png", "lib/3d-and-physics.js", "plonk-town.webmanifest", "web.js"];
+const CACHE = "plonk-town-01f2777df3", FILES = ["./", "icon-192.png", "icon-512.png", "lib/3d-and-physics.js", "plonk-town.webmanifest", "web.js"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
