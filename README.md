@@ -27,11 +27,15 @@ Press **Install** on the first screen, best in Chrome. On an iPhone or iPad it s
 
 ## Your towns
 
-The towns stay in the browser of each device. Nothing is sent anywhere. To move them to another device: Grown-ups, **Save backup** here, then **Load backup** there.
+The towns stay in the browser of each device. They are never sent anywhere. To move them to another device: Grown-ups, **Save backup** here, then **Load backup** there.
 
 If you played Plonk Town in Patito Games, open it here in the same browser and your towns should be there. If they aren't, use a backup.
 
 If a town from before version 11.0 has things that you haven't won yet, the game warns you, and they break when you open the town. Win the missions first to keep them. Grown-ups has a button to bring back the town as it was.
+
+## What is counted
+
+To know how much the game is played, the web page counts visits and playing time, with the country, browser, operating system, language and version. They are only totals for each day, kept for up to 25 months in a database at Cloudflare. There are no cookies, your IP address isn't kept, and names, progress and anything else that you type are never sent. If your browser has Global Privacy Control on, you aren't counted.
 
 ## What's new
 
