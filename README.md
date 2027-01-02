@@ -14,7 +14,7 @@ Play with a finger or the mouse. A hand shows what to press the first time, and 
 
 - At the start you have a few blocks. Each mission you win gives you new things for your towns: roads, trains, houses, rides, rivers, mountains, castles and more.
 - Three groups of missions are open at the start. Win three stars in a group to open a new one.
-- Put your things where you want. Badly built things fall down, and Undo brings them back.
+- Drag a thing from the bottom to its place, or tap it, tap the place and press the green button. Badly built things fall down, and Undo brings them back.
 - Little people, the Bips, move in, use the rides and ask for things with a picture.
 - Tap something with a lock to see how to win it.
 - The orange arrow in the top left corner goes back one screen.

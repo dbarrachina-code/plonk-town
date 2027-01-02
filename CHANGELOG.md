@@ -2,6 +2,7 @@
 
 The newest version comes first. This file is made from the game, so don't edit it by hand.
 
+- **11.4** (2027-01-02): Pieces can be dragged from the tray to their place. They stay where the finger lets go. Tapping still works as before.
 - **11.3** (2026-12-27): The game opens in Spanish when the browser is in Spanish, and in English when it is in any other language. A language chosen on the first screen is remembered.
 - **11.2** (2026-12-27): An About button under Grown-ups: who made the game, and how it may be used.
 - **11.1** (2026-12-27): The Install button is there too when the game is opened from inside another installed game.
