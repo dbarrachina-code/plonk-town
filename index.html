@@ -32,6 +32,10 @@
   #hand { position: fixed; z-index: 3; left: 0; top: 0; pointer-events: none; font-size: 62px; line-height: 1; filter: drop-shadow(0 4px 2px rgba(40, 36, 80, .35)); }
   #hand span { display: block; animation: poke 1s ease-in-out infinite; }
   @keyframes poke { 50% { transform: translateY(15px); } }
+  #hand.slide span { animation: slide-up 2.4s ease-in-out infinite; }
+  @keyframes slide-up { 0%, 15% { transform: none; opacity: 1; } 70%, 88% { transform: translateY(-240px); opacity: 1; } 100% { transform: translateY(-240px); opacity: 0; } }
+  #drag { position: fixed; z-index: 3; left: 0; top: 0; width: 104px; height: 91px; pointer-events: none; filter: drop-shadow(0 8px 5px rgba(40, 36, 80, .35)); }
+  .dragging :is(#put, #arrows, #turn, #drop) { visibility: hidden; }
 
   #topleft { left: 84px; top: 14px; display: flex; gap: 12px; }
   #topleft button { height: 56px; padding: 0 18px; font-size: 19px; }
@@ -92,7 +96,7 @@
   .sticker { position: relative; width: 84px; height: 76px; border-radius: 22px; background: #ece7da; box-shadow: none; } .sticker img { width: 62px; height: 54px; object-fit: contain; pointer-events: none; } .sticker img + img { margin-left: -26px; } .sticker img { filter: brightness(0); opacity: .2; }
   .sticker.got { background: radial-gradient(circle at 50% 40%, #fff6d2, #ffd978); box-shadow: 0 0 0 5px #fff, 0 3px 8px 5px rgba(40, 36, 80, .25); } .sticker.got img { filter: none; opacity: 1; }
   #weather-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 6px; } #panel #weather-list button { flex-direction: column; gap: 6px; height: 140px; margin: 0; padding: 6px; font-size: 21px; line-height: 1.05; } #weather-list i { font: 62px/1 sans-serif; } #panel #weather-list .on { box-shadow: 0 0 0 5px #f0761f; background: #ffe9d6; }
-  #lesson-list { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 6px; } #panel #lesson-list button { flex-direction: column; gap: 6px; height: 124px; margin: 0; padding: 6px; font-size: 18px; line-height: 1.05; } #lesson-list i { height: 62px; display: grid; place-items: center; font: 50px/1 sans-serif; color: #f0761f; } #lesson-list i > * { width: 58px; height: 54px; object-fit: contain; }
+  #lesson-list { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; padding: 6px; } #panel #lesson-list button { flex-direction: column; gap: 6px; height: 124px; margin: 0; padding: 6px; font-size: 18px; line-height: 1.05; } #lesson-list i { height: 62px; display: grid; place-items: center; font: 50px/1 sans-serif; color: #f0761f; } #lesson-list i > * { width: 58px; height: 54px; object-fit: contain; }
   #panel.wide > div { width: min(960px, 96vw); } #panel h2 small { font-size: 22px; }
   #stickers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 6px; } #panel #stickers button { display: grid; grid-template: 74px 28px / auto auto; justify-content: center; align-items: center; width: auto; min-width: 0; height: 112px; margin: 0; padding: 4px; font-size: 17px; line-height: 1; } #stickers img { width: 62px; height: 68px; } #stickers b { grid-column: 1 / -1; text-align: center; } #stickers .on { outline: 5px solid #f0761f; }
   #hint { font-size: 22px; font-weight: bold; text-align: center; min-height: 28px; }
@@ -145,7 +149,7 @@
   .act { flex-direction: column; font-size: 15px; gap: 4px; line-height: 1.05; }
   #tabs .on, #take.on, .piece.on { background: #ffedd9; box-shadow: 0 0 0 4px #f0761f; }
   #pieces { flex: 1; display: flex; gap: 9px; min-width: 0; overflow: hidden; padding: 5px; }
-  .piece { flex: 1 0 66px; max-width: 104px; height: 91px; background: #f3efe5; box-shadow: none; border-radius: 15px; }
+  .piece { touch-action: none; flex: 1 0 66px; max-width: 104px; height: 91px; background: #f3efe5; box-shadow: none; border-radius: 15px; }
   #more { flex-direction: column; background: #ffe3cc; color: #f0761f; gap: 0; } #more i { font: 13px/1 sans-serif; letter-spacing: 2px; }
   .piece img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
   #colours { display: grid; grid-template-columns: repeat(5, 46px); gap: 7px; }
@@ -271,6 +275,7 @@
 <div id="home"></div>
 <div id="panel" hidden></div>
 <div id="hand" hidden><span>👆</span></div>
+<img id="drag" alt="" hidden>
 <div id="subtitles"></div>
 <div class="hud" id="switches"><button id="music"></button><button id="subtitles-button"></button><button id="voice-button"></button><button id="quiet"></button></div>
 <script src="lib/3d-and-physics.js"></script>
@@ -284,6 +289,7 @@ const tr = (en, es) => (spanish ? es : en);
 document.documentElement.lang = tr("en", "es");
 
 const CHANGES = [
+  ["11.4", "2027-01-02", tr("Pieces can be dragged from the tray to their place. They stay where the finger lets go. Tapping still works as before.", "Las piezas se pueden arrastrar desde la bandeja hasta su sitio. Se quedan donde se suelta el dedo. Tocar sigue funcionando como antes.")],
   ["11.3", "2026-12-27", tr("The game opens in Spanish when the browser is in Spanish, and in English when it is in any other language. A language chosen on the first screen is remembered.", "El juego se abre en español si el navegador está en español, y en inglés si está en cualquier otro idioma. El idioma elegido en la primera pantalla se recuerda.")],
   ["11.2", "2026-12-27", tr("An About button under Grown-ups: who made the game, and how it may be used.", "Un botón «Acerca de» en Para mayores: quién hizo el juego y cómo se puede usar.")],
   ["11.1", "2026-12-27", tr("The Install button is there too when the game is opened from inside another installed game.", "El botón Instalar aparece también cuando el juego se abre desde dentro de otro juego instalado.")],
@@ -7518,6 +7524,7 @@ function lookAt(x, y, hit) {
   if (n && modeNow() === "look" && n !== cityNow()) tellCity(n);
 }
 function tap(x, y) {
+  if (drag) return;
   const hit = spot(x, y);
   if (mission && mission.won) { play(x, y, hit); return; }
   if (modeNow() === "look") { lookAt(x, y, hit); return; }
@@ -7549,7 +7556,7 @@ canvas.addEventListener("pointerdown", (e) => {
   if (tool === "land") { startLand(e.clientX, e.clientY); gesture = { kind: "land" }; return; }
   if (tool === "draw") { startLine(e.clientX, e.clientY); gesture = { kind: "draw" }; return; }
   let kind = "wait";
-  if (ghost) { const [x, y] = onScreen(ghostBox.position); if (Math.hypot(e.clientX - x, e.clientY - y) < 62) kind = "maybe carry"; }
+  if (ghost && !drag) { const [x, y] = onScreen(ghostBox.position); if (Math.hypot(e.clientX - x, e.clientY - y) < 62) kind = "maybe carry"; }
   else if (tool === "pick" && many) kind = "maybe frame";
   else if (chosen.length) { const hit = spot(e.clientX, e.clientY); if (hit && chosen.includes(hit.block)) kind = "maybe carry"; }
   gesture = { kind, x: e.clientX, y: e.clientY, lift: e.pointerType === "mouse" ? 0 : 46 };
@@ -7699,14 +7706,15 @@ function showPiece() {
   else if (!aimAt(innerWidth / 2, innerHeight * 0.42)) aim(WIDE / 2, DEEP / 2, 0);
   follow();
 }
-function choose(s) {
+function choose(s, dragged) {
   if (lockedBy(s)) { sayLocked(s); return; }
   stopChoosing(); turnedByHand = false;
   const change = tool !== s, kind = (id) => (ready(id) ? 1 : oneLook(id) ? 2 : 0), other = kind(tool) !== kind(s);
   tool = s;
   colour = colourOf(s);
   if (["pick", "land", "take", "draw"].includes($("pieces").dataset.page) || $("tray").dataset.mode === "look") showPieces();
-  if (other && !falling) showPiece();
+  if (dragged) setGhost(null);
+  else if (other && !falling) showPiece();
   else if (ghost && change) {
     const [w, d] = size(ghost.s, ghost.r), old = ghost;
     aim(old.x + w / 2, old.z + d / 2, old.y);
@@ -7715,6 +7723,54 @@ function choose(s) {
   if (oneLook(s) && save.step >= LEARNED && !named.has(s)) { named.add(s); say(tr(`${SHAPES[s].name}!`, `¡${SPANISH_NAMES[s]}!`)); }
   trayLabels();
 }
+let drag = null, noClick = 0;
+const overTray = (y) => y >= $("tray").getBoundingClientRect().top;
+function startDrag(e) {
+  const el = e.target.closest("[data-s], #any-size");
+  if (!el || drag || e.button || falling) return;
+  drag = { el, s: el.dataset.s || ofSize(ownSize), id: e.pointerId, x: e.clientX, y: e.clientY, lift: e.pointerType === "mouse" ? 0 : 46, town: townNow };
+}
+function moveDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const { clientX: x, clientY: y } = e, pic = $("drag");
+  if (!drag.on) {
+    if (Math.hypot(x - drag.x, y - drag.y) < 14) return;
+    drag.on = true;
+    $("pieces").setPointerCapture(drag.id);
+    pic.src = drag.el.querySelector("img").src;
+  }
+  if (lockedBy(drag.s)) return;
+  if (!drag.out && !overTray(y)) {
+    drag.out = true;
+    document.body.classList.add("dragging");
+    choose(drag.s, true);
+    if (drag.el.id === "any-size") turnNow = ownSize[1] > ownSize[0] ? 1 : 0;
+  }
+  const there = drag.out && !overTray(y) && aimAt(x, y - drag.lift) && !!ghost;
+  if (!there && ghost && drag.out) setGhost(null);
+  pic.hidden = there;
+  pic.style.transform = `translate(${x - 52}px, ${y - 46 - drag.lift}px)`;
+}
+function endDrag(e, cancelled) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag;
+  drag = null;
+  $("drag").hidden = true; document.body.classList.remove("dragging");
+  if (!d.on) return;
+  noClick = performance.now() + 80;
+  if (cancelled || d.town !== townNow || !$("panel").hidden) { if (d.out) setGhost(null); return; }
+  if (!d.out) { noClick = 0; d.el.click(); noClick = performance.now() + 80; return; }
+  if (!ghost) { sound(420, 260, 0.1, 0.08, "triangle"); return; }
+  const { x, y, z } = goal, used = tool;
+  put();
+  lessonSeen("drag");
+  if (tool === used && used !== "skistation") { setGhost(null); Object.assign(goal, { x, y, z }); }
+}
+$("pieces").addEventListener("pointerdown", startDrag);
+$("pieces").addEventListener("click", (e) => { if (performance.now() < noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+addEventListener("pointermove", moveDrag);
+addEventListener("pointerup", (e) => endDrag(e));
+addEventListener("pointercancel", (e) => endDrag(e, true));
 function openPrizes() {
   const mine = PRIZE_LIST.filter((s) => !lockedBy(s));
   setGhost(null); tool = "long"; colour = blockColour;
@@ -8695,6 +8751,7 @@ const LESSONS = [
   { id: "missions", icon: "🏆", name: ["Missions", "Misiones"], at: () => (modeNow() === "look" ? $("to-mission") : $("pieces").querySelector(".locked")), when: () => true, line: ["This has a lock. Win a mission to get it!", "Esto tiene un candado. ¡Gana una misión para conseguirlo!"], more: ["Win missions to get new things!", "¡Gana misiones para conseguir cosas nuevas!"] },
   { id: "life", icon: "▶️", name: ["Bring it to life", "Dar vida"], at: () => $("life"), when: () => !alive && (roadList.length > 3 || rides.size > 0), line: ["Press here! Bring it to life!", "¡Pulsa aquí! ¡Dale vida!"], more: ["First build a road or a ride!", "¡Primero haz una carretera o una atracción!"] },
   { id: "stop", icon: "✋", name: ["Stop and look", "Parar y mirar"], at: () => $("stop"), when: () => modeNow() === "build" && town.blocks.length > 5, go: () => { if (modeNow() === "look") $("go-build").click(); }, line: ["Press Stop. Then tap things to play with them!", "Pulsa Parar. ¡Luego toca las cosas para jugar!"] },
+  { id: "drag", slide: true, icon: "👆", name: ["Drag a piece", "Arrastrar piezas"], at: () => (modeNow() === "build" ? $("pieces").querySelector("[data-s]:not(.locked)") : null), when: () => town.blocks.length > 3, go: () => { if (modeNow() !== "build") $("go-build").click(); }, line: ["Slide a piece up to your town!", "¡Arrastra una pieza hasta tu ciudad!"] },
   { id: "wish", needs: "house", icon: "💭", name: ["Wishes", "Deseos"], at: () => bubble, when: () => true, line: ["A Bip has a wish! Tap the bubble.", "¡Un Bip tiene un deseo! Toca la burbuja."], more: ["Put homes next to a road. Then the Bips have wishes!", "Pon casas junto a una carretera. ¡Los Bips tendrán deseos!"] },
   { id: "sign", needs: "house", icon: "🏘️", name: ["Village sign", "Cartel del pueblo"], at: signSpotNow, when: () => true, line: ["Tap the sign. Then look here below: what is missing?", "Toca el cartel. Luego mira aquí abajo: ¿qué falta?"], more: ["Put 3 homes on one street. Then you have a village!", "Pon 3 casas en una calle. ¡Y tendrás un pueblo!"] },
   { id: "album", icon: "📖", name: ["Stickers", "Pegatinas"], at: () => $("album"), when: () => true, line: ["Your stickers are in this book!", "¡Tus pegatinas están en este libro!"], more: ["Make a village, a camp or a forest to get a sticker!", "¡Haz un pueblo, un campamento o un bosque y tendrás una pegatina!"] },
@@ -8719,7 +8776,7 @@ function endLesson() {
   if (!lesson) return;
   const now = performance.now();
   if (now - lesson.from > 1500) lessonSeen(lesson.id);
-  lesson = null; nextLesson = now + 45000; $("hand").hidden = true;
+  lesson = null; nextLesson = now + 45000; $("hand").hidden = true; $("hand").classList.remove("slide");
 }
 function lessonHand() {
   const hand = $("hand"), now = performance.now();
@@ -8731,7 +8788,7 @@ function lessonHand() {
   if (!at) { endLesson(); hand.hidden = true; return; }
   let x, y;
   if (at instanceof V) [x, y] = onScreen(at); else { const box = at.getBoundingClientRect(); x = box.left + box.width / 2; y = box.top + box.height * 0.8; }
-  hand.hidden = false;
+  hand.hidden = false; hand.classList.toggle("slide", !!lesson.slide);
   hand.style.transform = `translate(${x - 28}px, ${Math.min(innerHeight - 76, y)}px)`;
 }
 function openLessons() {
@@ -8750,7 +8807,7 @@ on("lessons", openLessons);
 on("weather", chooseWeather);
 document.addEventListener("pointerdown", (e) => {
   if (townNow < 0 || mission) return;
-  for (const l of LESSONS) { const at = l.at(); if (at && !(at instanceof V) && at.contains(e.target)) lessonSeen(l.id); }
+  for (const l of LESSONS) { const at = l.at(); if (at && !l.slide && !(at instanceof V) && at.contains(e.target)) lessonSeen(l.id); }
   endLesson();
 }, true);
 let quietSince = 0, spoken = -1;
